@@ -19,7 +19,7 @@
       "prompt": "기본 3,000원이고 할인 후 금액이 5만 원 이상이면 무료예요. 빈 장바구니는 0원이에요. 기존 getTotal 은 그대로 두고 새 함수로 해 주세요.",
       "state": "running",
       "reply": "",
-      "activity": "",
+      "activity": "→ Bash  cat src/cart.js; ls test tests 2>/dev/null; cat package.json\n💬 코드를 읽어 보니 `getShippingFee(total)`은 금액만 받아서, 빈 장바구니와 합계 0원인 장바구니를 구분하지 못해요. 그래서 \"할인 후 금액이 0…\n✅ 완료  (턴 2)",
       "commits": []
     }
   ]
