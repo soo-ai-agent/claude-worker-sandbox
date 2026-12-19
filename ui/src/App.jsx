@@ -1,0 +1,15 @@
+import { formatPrice, getTotal } from "../../src/cart.js";
+
+const SAMPLE_ITEMS = [
+  { name: "사과", price: 1000, quantity: 2 },
+  { name: "우유", price: 1234, quantity: 1 },
+];
+
+export default function App() {
+  return (
+    <main>
+      <h1>장바구니</h1>
+      <p>합계: {formatPrice(getTotal(SAMPLE_ITEMS))}</p>
+    </main>
+  );
+}
