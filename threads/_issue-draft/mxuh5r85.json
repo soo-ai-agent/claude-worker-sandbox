@@ -10,7 +10,7 @@
       "prompt": "장바구니에 배송비 함수 getShippingFee 추가. 할인 후 금액 기준 기본 3,000원, 5만 원 이상 무료, 0원이면 0원. 기존 함수는 건드리지 말고 초안 바로 써 주세요.",
       "state": "running",
       "reply": "",
-      "activity": "",
+      "activity": "💬 먼저 장바구니 관련 코드를 읽을게요.\n→ Bash  ls src test tests 2>/dev/null; cat src/*.js | head -150\n→ Bash  head -20 test/cart.test.js; cat package.json",
       "commits": []
     }
   ]
