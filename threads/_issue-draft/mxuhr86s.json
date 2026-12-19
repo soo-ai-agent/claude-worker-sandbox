@@ -10,7 +10,7 @@
       "prompt": "할인율이 0~100 밖이면 에러 나게 해 주세요",
       "state": "running",
       "reply": "",
-      "activity": "",
+      "activity": "→ Grep  /home/runner/work/claude-worker-sandbox/claude-worker-sandbox\n→ Bash  cd /home/runner/work/claude-worker-sandbox/claude-worker-sandbox; ls s…",
       "commits": []
     }
   ]
