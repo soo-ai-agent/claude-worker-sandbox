@@ -33,3 +33,7 @@ test("음수이거나 정수가 아닌 금액은 RangeError 를 던진다", () =
     assert.throws(() => formatPrice(amount), RangeError, `amount=${amount}`);
   }
 });
+
+test("음의 0 을 넣으면 부호 없이 0원을 돌려준다", () => {
+  assert.equal(formatPrice(-0), "0원");
+});
