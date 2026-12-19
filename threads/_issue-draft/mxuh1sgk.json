@@ -1,0 +1,17 @@
+{
+  "workspace": "_issue-draft",
+  "branch": "claude-draft/mxuh1sgk",
+  "folder": "",
+  "title": "장바구니에 배송비 넣어 주세요",
+  "turns": [
+    {
+      "run": 50494943061,
+      "at": "2026-12-19T13:47:53.167Z",
+      "prompt": "장바구니에 배송비 넣어 주세요",
+      "state": "running",
+      "reply": "",
+      "activity": "",
+      "commits": []
+    }
+  ]
+}
