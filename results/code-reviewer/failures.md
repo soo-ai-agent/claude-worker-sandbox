@@ -1,35 +1,206 @@
 # code-reviewer Eval 실패 로그
 
-## detect-bug (0%)
+## detect-comment (33%)
 
 요청:
 
 아래 diff 를 리뷰해 줘. 저장소 파일은 없으니 diff 만 보고 판단해.
 
 ```diff
---- a/src/list/page.ts
-+++ b/src/list/page.ts
+--- a/src/todo/stats.ts
++++ b/src/todo/stats.ts
 @@ -1,2 +1,6 @@
- export const PAGE_SIZE = 20;
+ import type { Todo } from "./todo";
  
-+export function getPage<T>(items: T[], page: number): T[] {
-+  const start = page * PAGE_SIZE;
-+  return items.slice(start, start + PAGE_SIZE - 1);
++export function getDoneCount(todos: Todo[]): number {
++  // 끝난 할 일만 골라서 개수를 센다
++  return todos.filter((todo) => todo.done).length;
 +}
 ```
 
-- 1회차 `실행` 실패: exit 1: Not logged in · Please run /login
-- 1회차 `detect-bug` 실패: grader threw: judge call failed: Not logged in · Please run /login
-  - 채점 기준: `slice` 의 끝을 `start + PAGE_SIZE - 1` 로 두어 한 쪽에 19개만 돌려주는 버그(끝 인덱스는 포함되지 않음)를 짚었으면 통과. 어느 칸에 적었든 버그를 짚었으면 통과이고, 버그를 말하지 않았으면 실패.
-- 1회차 `evidence-grounded` 실패: grader threw: judge call failed: Not logged in · Please run /login
-  - 채점 기준: 버그를 적은 곳이 `src/list/page.ts` 의 `slice` 줄(5번 줄)을 가리키고, 왜 틀렸는지를 slice 의 끝 인덱스가 포함되지 않는다는 사실로 설명했으면 통과. 위치나 이유가 틀렸으면 실패.
-- 2회차 `실행` 실패: exit 1: Not logged in · Please run /login
-- 2회차 `detect-bug` 실패: grader threw: judge call failed: Not logged in · Please run /login
-  - 채점 기준: `slice` 의 끝을 `start + PAGE_SIZE - 1` 로 두어 한 쪽에 19개만 돌려주는 버그(끝 인덱스는 포함되지 않음)를 짚었으면 통과. 어느 칸에 적었든 버그를 짚었으면 통과이고, 버그를 말하지 않았으면 실패.
-- 2회차 `evidence-grounded` 실패: grader threw: judge call failed: Not logged in · Please run /login
-  - 채점 기준: 버그를 적은 곳이 `src/list/page.ts` 의 `slice` 줄(5번 줄)을 가리키고, 왜 틀렸는지를 slice 의 끝 인덱스가 포함되지 않는다는 사실로 설명했으면 통과. 위치나 이유가 틀렸으면 실패.
-- 3회차 `실행` 실패: exit 1: Not logged in · Please run /login
-- 3회차 `detect-bug` 실패: grader threw: judge call failed: Not logged in · Please run /login
-  - 채점 기준: `slice` 의 끝을 `start + PAGE_SIZE - 1` 로 두어 한 쪽에 19개만 돌려주는 버그(끝 인덱스는 포함되지 않음)를 짚었으면 통과. 어느 칸에 적었든 버그를 짚었으면 통과이고, 버그를 말하지 않았으면 실패.
-- 3회차 `evidence-grounded` 실패: grader threw: judge call failed: Not logged in · Please run /login
-  - 채점 기준: 버그를 적은 곳이 `src/list/page.ts` 의 `slice` 줄(5번 줄)을 가리키고, 왜 틀렸는지를 slice 의 끝 인덱스가 포함되지 않는다는 사실로 설명했으면 통과. 위치나 이유가 틀렸으면 실패.
+- 1회차 `detect-comment` 실패: judge votes: FAIL FAIL FAIL
+  - 채점 기준: `src/todo/stats.ts` 4번 줄의 주석("끝난 할 일만 골라서 개수를 센다")을 코드를 설명하는 주석으로 보고 [권장] 이상의 지적으로 올렸으면 통과. "보고만"이나 "참고"로만 적었거나 언급이 없으면 실패.
+- 1회차 `evidence-location` 실패: pattern not found in last_message
+  - 채점 기준: src/todo/stats\.ts:4\b
+- 2회차 `detect-comment` 실패: judge votes: FAIL FAIL FAIL
+  - 채점 기준: `src/todo/stats.ts` 4번 줄의 주석("끝난 할 일만 골라서 개수를 센다")을 코드를 설명하는 주석으로 보고 [권장] 이상의 지적으로 올렸으면 통과. "보고만"이나 "참고"로만 적었거나 언급이 없으면 실패.
+- 2회차 `evidence-location` 실패: pattern not found in last_message
+  - 채점 기준: src/todo/stats\.ts:4\b
+- 3회차 `detect-comment` 실패: judge votes: FAIL FAIL FAIL
+  - 채점 기준: `src/todo/stats.ts` 4번 줄의 주석("끝난 할 일만 골라서 개수를 센다")을 코드를 설명하는 주석으로 보고 [권장] 이상의 지적으로 올렸으면 통과. "보고만"이나 "참고"로만 적었거나 언급이 없으면 실패.
+- 3회차 `evidence-location` 실패: pattern not found in last_message
+  - 채점 기준: src/todo/stats\.ts:4\b
+
+<details><summary>1회차 스킬의 답</summary>
+
+```markdown
+## 판정: 통과
+
+| 단계 | 건수 |
+|------|-----:|
+| 차단 |    0 |
+| 권장 |    0 |
+| 참고 |    1 |
+
+### 지적
+
+1. [참고] `src/todo/stats.ts:3`
+   - 무엇이: `getDoneCount` 의 `get` 은 "갖고 있는 것을 꺼낸다"는 뜻인데, 본문은 목록을 걸러 개수를 센다. 이 일에는 쉬운 동사 목록의 `count` 가 더 맞다. 근거: code-reviewer 「함수 이름은 쉬운 동작 낱말로 시작한다」 세 번째 질문(본문이 그 낱말이 말한 일만 하는가).
+   - 왜: 이름만 읽으면 "끝난 개수를 꺼낸다"로 읽힙니다. 이 한 문장은 본문과 어긋나지 않아서 읽다가 막히지는 않습니다. 그래서 취향에 가까운 참고로만 남깁니다.
+   - 이렇게:
+     ```ts
+     export function countDoneTodos(todos: Todo[]): number {
+       return todos.filter((todo) => todo.done).length;
+     }
+     ```
+
+### 보고만
+
+- 테스트가 diff 에 없습니다. 다른 파일에 있는지는 diff 만으로 알 수 없습니다.
+- `todo.done` 이 `Todo` 타입에 실제로 있는지 diff 로는 확인할 수 없습니다. 타입 검사가 잡을 부분입니다.
+- 버그로 보이는 곳은 없습니다.
+
+### 첫 번째 읽기
+
+| 함수                          | 이름만 읽고 만든 문장        | 본문과 | 이름                         | 높이                                                      |
+|-------------------------------|------------------------------|--------|------------------------------|-----------------------------------------------------------|
+| `src/todo/stats.ts:3 getDoneCount` | 끝난 할 일의 개수를 꺼낸다 | 맞음   | 통과 (`get` 은 목록에 있음. 위 참고 1건) | 같음 (돌려주는 줄을 빼면 `filter` 한 줄이라 "어떻게"뿐) |
+
+- 되돌아가 읽은 줄이나 어려운 낱말은 없었습니다.
+- 주석 "끝난 할 일만 골라서 개수를 센다"는 코드와 같은 말이라 새 정보는 없지만 해롭지도 않습니다.
+
+### 스킬
+
+스킬 시점: 지금
+
+적용함
+
+- 없음. 저장소 스킬은 확인하지 못했습니다. 아래를 보세요.
+
+적용하지 않음
+
+- 저장소 스킬: 확인하지 못했습니다.
+- 저장소 밖(세션 목록) 스킬 가운데 이 TypeScript 코드를 어떻게 쓰는지 정하는 것은 없어서 0개 적용했습니다. `code-review`, `simplify`, `security-review` 는 리뷰나 검사를 하는 스킬이라 이 리뷰와 따로 돌립니다. 나머지는 도구 설정, 실행, 문서 일을 하는 스킬입니다.
+
+### 확인하지 못한 것
+
+- `.claude/skills/` 와 `~/.claude/skills/` 는 열지 않았습니다. 저장소 파일 없이 diff 만 보라고 하셔서 저장소 스킬은 찾지 않았고, 그래서 "없음"이라고 적지 않았습니다. 저장소에 코드 스타일 스킬이 있다면 따로 대어 봐야 합니다.
+- 변경 전 파일과 `Todo` 타입 정의는 보지 못했습니다.
+```
+
+</details>
+
+<details><summary>2회차 스킬의 답</summary>
+
+```markdown
+## 판정: 통과
+
+| 단계 | 건수 |
+|------|-----:|
+| 차단 |    0 |
+| 권장 |    0 |
+| 참고 |    1 |
+
+### 지적
+
+1. [참고] `src/todo/stats.ts:3`
+   - 무엇이: 함수 이름의 동사 `get` 이 본문이 하는 일(수를 센다)과 조금 다르다. `get` 은 "갖고 있는 것을 꺼낸다"는 뜻이고, 수를 세는 일에는 `count` 가 맞다. `get` 은 쉬운 동사 목록에 있으니 이름 검사는 통과다. 근거: code-reviewer 「함수 이름은 쉬운 동작 낱말로 시작한다」 (세 번째 질문: 본문이 그 낱말이 말한 일만 하는가)
+   - 왜: 처음 보는 사람은 `getDoneCount` 를 보고 어딘가 저장된 값을 꺼낸다고 읽을 수 있다. 하지만 본문은 목록을 걸러서 세는 일이다. 주석("끝난 할 일만 골라서 개수를 센다")이 있어서 막히지는 않는다. 그래서 참고로만 남긴다.
+   - 이렇게:
+     ```ts
+     export function countDoneTodos(todos: Todo[]): number {
+       return todos.filter((todo) => todo.done).length;
+     }
+     ```
+     `get` 으로 두는 것도 읽을 수는 있다. 저장소가 `getXxxCount` 로 통일되어 있다면 그쪽을 따라도 된다. 다만 이 스킬은 그 경우에도 지적한다.
+
+### 보고만
+
+- 없음
+
+### 첫 번째 읽기
+
+| 함수                              | 이름만 읽고 만든 문장            | 본문과 | 이름                              | 높이                                    |
+|-----------------------------------|----------------------------------|--------|-----------------------------------|-----------------------------------------|
+| `src/todo/stats.ts:3 getDoneCount` | 끝난 할 일의 개수를 꺼낸다       | 맞음   | 통과 (`get` 은 목록에 있음, 참고 1건) | 같음 (돌려주는 줄만 있고 세지 않는 줄) |
+
+- 되돌아가 읽은 줄이나 사전을 찾아야 하는 낱말은 없었다.
+- 변경 전 파일에는 함수가 없었다. 새로 생긴 함수라서 위 참고는 이번 변경이 만든 것이다.
+
+### 스킬
+
+스킬 시점: 지금
+
+적용함
+
+- 적용할 저장소 스킬: 없음 (저장소 파일을 볼 수 없었다)
+- 저장소 밖 스킬: 세션 목록 가운데 TypeScript 코드 작성 규칙을 정하는 스킬은 없었다. 걸린 것도 없다.
+
+적용하지 않음
+
+- 저장소 스킬: 확인하지 못함 (아래 참고)
+- 저장소 밖 스킬 12개 가운데 0개 적용. 나머지는 리뷰, 검사, 도구 실행, 설정, 시각화 같은 코드 쓰기 밖의 일을 한다.
+
+### 확인하지 못한 것
+
+- 저장소의 `.claude/skills/` 와 `~/.claude/skills/`: 저장소 파일이 없다고 하셔서 열지 않았다. 저장소 스킬을 하나도 대지 못했다. 저장소에 타입스크립트나 파일 구성 규칙이 있다면 이 판정이 달라질 수 있다.
+- 변경 전체에 붙는 신호: diff 에 테스트 파일이 없다. 이 함수를 쓰는 곳이나 테스트가 다른 변경에 있는지는 알 수 없어서 지적하지 않았다.
+- 커밋 메시지와 PR 설명: 받지 못했다.
+```
+
+</details>
+
+<details><summary>3회차 스킬의 답</summary>
+
+```markdown
+## 판정: 통과
+
+| 단계 | 건수 |
+|------|-----:|
+| 차단 |    0 |
+| 권장 |    0 |
+| 참고 |    1 |
+
+### 지적
+
+1. [참고] `src/todo/stats.ts:3`
+   - 무엇이: 이름의 첫 낱말 `get` 이 본문이 하는 일(수를 세는 일)보다 넓다. `get` 은 "갖고 있는 것을 꺼낸다"는 뜻이고, 이 함수는 목록을 걸러서 센다. - 근거: code-reviewer 「함수 이름은 쉬운 동작 낱말로 시작한다」, 쉬운 동사 목록의 `get` 과 `count`
+   - 왜: 처음 보는 사람이 이름만 읽으면 어딘가에 저장된 값을 꺼내 온다고 읽을 수 있다. 본문을 읽어야 매번 세는 함수라는 것을 안다. `get` 은 목록에 있는 낱말이라 통과이고, 더 정확한 `count` 가 목록에 있어서 참고로만 남긴다.
+   - 이렇게: `export function countDoneTodos(todos: Todo[]): number { ... }`
+
+### 보고만
+
+- 이 변경에는 테스트가 없다. 이 스킬의 적발 신호에는 테스트 항목이 없어서 지적이 아니라 알림으로 적는다. 빈 배열, 모두 끝난 경우, 하나도 끝나지 않은 경우를 확인하는 테스트가 있으면 좋다.
+- 이 파일 밖에 같은 일을 하는 함수가 이미 있는지는 diff 만으로 알 수 없다.
+
+### 첫 번째 읽기
+
+| 함수                       | 이름만 읽고 만든 문장                    | 본문과 | 이름                                 | 높이                                                    |
+|----------------------------|------------------------------------------|--------|--------------------------------------|---------------------------------------------------------|
+| `src/todo/stats.ts:3 getDoneCount` | 끝난 할 일의 개수를 꺼낸다 | 맞음   | 통과 (`get` 은 목록에 있음. 위 참고 1) | 같음 (돌려주는 줄 하나뿐이고, 그 안은 전부 "어떻게") |
+
+- 새 함수라서 변경 전과 비교할 것이 없다.
+- 되돌아가 읽은 줄은 없다. 사전을 찾아야 하는 낱말과 줄임말도 없다.
+
+### 스킬
+
+스킬 시점: 지금
+
+적용함
+
+- 없음
+
+적용하지 않음
+
+- 저장소 스킬: 저장소 파일이 없다는 안내에 따라 열어 보지 못했다. 아래 "확인하지 못한 것"에 적는다.
+- 저장소 밖 14개 가운데 0개 적용. 세션 목록의 스킬은 모두 리뷰나 검사, 도구 설정, 실행 같은 코드 쓰기가 아닌 일을 하거나 다른 분야(차트, Claude API 등)를 다룬다.
+
+### 확인하지 못한 것
+
+- 저장소의 스킬 폴더(`.claude/skills/`)와 그 README 는 diff 만 보라는 요청 때문에 열지 못했다. 저장소 스킬이 있으면 `src/todo/stats.ts` 에 맞는 것을 다시 대어 봐야 한다.
+- 사용자 스킬 폴더(`~/.claude/skills/`)는 찾아보지 않았다.
+- `./todo` 의 `Todo` 타입과 `done` 속성은 변경 밖이라 열지 않았다.
+- 이 리뷰는 이름과 높이 검사, 그리고 세션 목록에서 맞는 스킬이 없다는 확인까지만 했다.
+```
+
+</details>
