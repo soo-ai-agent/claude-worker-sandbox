@@ -1,0 +1,19 @@
+[
+  {
+    "sha": "5d5ab33176197281e90d42635b8ff2d730ddbc7a",
+    "at": "2026-12-19T11:30:08.448Z",
+    "model": "sonnet",
+    "judgeModel": "haiku",
+    "runs": 3,
+    "costUsd": 0,
+    "overall": 0,
+    "criteria": {
+      "detect": 0,
+      "evidence": 0
+    },
+    "gatePassRate": 0,
+    "allGatesPass": 0,
+    "judgeRepro": null,
+    "latencyP50": 2
+  }
+]

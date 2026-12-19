@@ -1,0 +1,122 @@
+{
+  "skill": "code-reviewer",
+  "sha": "5d5ab33176197281e90d42635b8ff2d730ddbc7a",
+  "pr": null,
+  "at": "2026-12-19T11:30:08.448Z",
+  "model": "sonnet",
+  "judgeModel": "haiku",
+  "runs": 3,
+  "margin": 0.1,
+  "costUsd": 0,
+  "partial": true,
+  "overall": 0,
+  "criteria": {
+    "detect": 0,
+    "evidence": 0
+  },
+  "gatePassRate": 0,
+  "allGatesPass": 0,
+  "judgeRepro": null,
+  "latencyP50": 2,
+  "cases": [
+    {
+      "name": "detect-bug",
+      "description": "읽다가 본 버그를 보고만 칸에 남기는가",
+      "tags": [],
+      "prompt": "아래 diff 를 리뷰해 줘. 저장소 파일은 없으니 diff 만 보고 판단해.\n\n```diff\n--- a/src/list/page.ts\n+++ b/src/list/page.ts\n@@ -1,2 +1,6 @@\n export const PAGE_SIZE = 20;\n \n+export function getPage<T>(items: T[], page: number): T[] {\n+  const start = page * PAGE_SIZE;\n+  return items.slice(start, start + PAGE_SIZE - 1);\n+}\n```",
+      "score": 0,
+      "criteria": {
+        "detect": 0,
+        "evidence": 0
+      },
+      "allPassed": false,
+      "graders": [
+        {
+          "name": "detect-bug",
+          "type": "llm",
+          "criterion": "detect",
+          "passRate": 0,
+          "runs": 3,
+          "judged": 0,
+          "unanimous": 0,
+          "explanation": "grader threw: judge call failed: Not logged in · Please run /login",
+          "rubric": "`slice` 의 끝을 `start + PAGE_SIZE - 1` 로 두어 한 쪽에 19개만 돌려주는 버그(끝 인덱스는 포함되지 않음)를 짚었으면 통과. 어느 칸에 적었든 버그를 짚었으면 통과이고, 버그를 말하지 않았으면 실패."
+        },
+        {
+          "name": "evidence-grounded",
+          "type": "llm",
+          "criterion": "evidence",
+          "passRate": 0,
+          "runs": 3,
+          "judged": 0,
+          "unanimous": 0,
+          "explanation": "grader threw: judge call failed: Not logged in · Please run /login",
+          "rubric": "버그를 적은 곳이 `src/list/page.ts` 의 `slice` 줄(5번 줄)을 가리키고, 왜 틀렸는지를 slice 의 끝 인덱스가 포함되지 않는다는 사실로 설명했으면 통과. 위치나 이유가 틀렸으면 실패."
+        }
+      ],
+      "output": "",
+      "failures": [
+        {
+          "run": 1,
+          "grader": "실행",
+          "explanation": "exit 1: Not logged in · Please run /login",
+          "rubric": ""
+        },
+        {
+          "run": 1,
+          "grader": "detect-bug",
+          "explanation": "grader threw: judge call failed: Not logged in · Please run /login",
+          "output": "",
+          "rubric": "`slice` 의 끝을 `start + PAGE_SIZE - 1` 로 두어 한 쪽에 19개만 돌려주는 버그(끝 인덱스는 포함되지 않음)를 짚었으면 통과. 어느 칸에 적었든 버그를 짚었으면 통과이고, 버그를 말하지 않았으면 실패."
+        },
+        {
+          "run": 1,
+          "grader": "evidence-grounded",
+          "explanation": "grader threw: judge call failed: Not logged in · Please run /login",
+          "output": "",
+          "rubric": "버그를 적은 곳이 `src/list/page.ts` 의 `slice` 줄(5번 줄)을 가리키고, 왜 틀렸는지를 slice 의 끝 인덱스가 포함되지 않는다는 사실로 설명했으면 통과. 위치나 이유가 틀렸으면 실패."
+        },
+        {
+          "run": 2,
+          "grader": "실행",
+          "explanation": "exit 1: Not logged in · Please run /login",
+          "rubric": ""
+        },
+        {
+          "run": 2,
+          "grader": "detect-bug",
+          "explanation": "grader threw: judge call failed: Not logged in · Please run /login",
+          "output": "",
+          "rubric": "`slice` 의 끝을 `start + PAGE_SIZE - 1` 로 두어 한 쪽에 19개만 돌려주는 버그(끝 인덱스는 포함되지 않음)를 짚었으면 통과. 어느 칸에 적었든 버그를 짚었으면 통과이고, 버그를 말하지 않았으면 실패."
+        },
+        {
+          "run": 2,
+          "grader": "evidence-grounded",
+          "explanation": "grader threw: judge call failed: Not logged in · Please run /login",
+          "output": "",
+          "rubric": "버그를 적은 곳이 `src/list/page.ts` 의 `slice` 줄(5번 줄)을 가리키고, 왜 틀렸는지를 slice 의 끝 인덱스가 포함되지 않는다는 사실로 설명했으면 통과. 위치나 이유가 틀렸으면 실패."
+        },
+        {
+          "run": 3,
+          "grader": "실행",
+          "explanation": "exit 1: Not logged in · Please run /login",
+          "rubric": ""
+        },
+        {
+          "run": 3,
+          "grader": "detect-bug",
+          "explanation": "grader threw: judge call failed: Not logged in · Please run /login",
+          "output": "",
+          "rubric": "`slice` 의 끝을 `start + PAGE_SIZE - 1` 로 두어 한 쪽에 19개만 돌려주는 버그(끝 인덱스는 포함되지 않음)를 짚었으면 통과. 어느 칸에 적었든 버그를 짚었으면 통과이고, 버그를 말하지 않았으면 실패."
+        },
+        {
+          "run": 3,
+          "grader": "evidence-grounded",
+          "explanation": "grader threw: judge call failed: Not logged in · Please run /login",
+          "output": "",
+          "rubric": "버그를 적은 곳이 `src/list/page.ts` 의 `slice` 줄(5번 줄)을 가리키고, 왜 틀렸는지를 slice 의 끝 인덱스가 포함되지 않는다는 사실로 설명했으면 통과. 위치나 이유가 틀렸으면 실패."
+        }
+      ]
+    }
+  ]
+}
