@@ -1,0 +1,17 @@
+{
+  "workspace": "_issue-draft",
+  "branch": "claude-draft/mxuhr86s",
+  "folder": "",
+  "title": "할인율이 0~100 밖이면 에러 나게 해 주세요",
+  "turns": [
+    {
+      "run": 50496864044,
+      "at": "2026-12-19T14:07:44.535Z",
+      "prompt": "할인율이 0~100 밖이면 에러 나게 해 주세요",
+      "state": "running",
+      "reply": "",
+      "activity": "",
+      "commits": []
+    }
+  ]
+}
