@@ -26,9 +26,9 @@
       "run": 50497223013,
       "at": "2026-12-19T14:11:17.404Z",
       "prompt": "해당 앱 ui를 구현해주세요. 에이전트 스킬을 사용해야 합니다. 어떤 스킬이 있는지 알아보고, 그에 맞춰서 구현해주세요.\n\n<current-issue>\n# applyDiscount 가 숫자가 아닌 할인율(NaN 등)도 RangeError 로 거부하기\n## 목표\n`applyDiscount(total, percent)` 에 유한한 숫자가 아닌 `percent`(`NaN`, `undefined`, 문자열 등)를 넣으면 `RangeError` 를 던진다.\n\n## 배경\n지금은 `percent < 0 || percent > 100` 만 검사해서, `NaN` 이나 `undefined` 는 두 비교가 모두 false 라 검사를 통과한다. 그 결과 `applyDiscount(1000, NaN)` 이 에러 없이 `NaN` 을 돌려준다.\n\n## 고칠 범위\n- `src/cart.js` 의 `applyDiscount`\n- `test/cart.test.js` 의 할인율 범위 테스트\n\n## 건드리지 말 것\n- `getTotal`, `formatPrice`\n- 0~100 범위 안의 정상 동작과 내림 계산\n\n## 제약\n- 에러 종류는 기존과 같은 `RangeError`, 메시지 형식도 기존과 같게 유지한다.\n- 외부 의존성을 더하지 않고 Node 내장 기능만 쓴다.\n\n## 완료 기준\n- [ ] `applyDiscount(1000, NaN)` 이 `RangeError` 를 던진다.\n- [ ] `applyDiscount(1000, undefined)` 와 `applyDiscount(1000, \"10\")` 이 `RangeError` 를 던진다.\n- [ ] `applyDiscount(2500, 0)` 은 2500, `applyDiscount(2500, 100)` 은 0 을 돌려준다.\n- [ ] 기존 테스트가 모두 통과한다. (`npm test`)\n\n## 참고\n- 현재 범위 검사 테스트: `test/cart.test.js` 의 \"할인율이 0 미만이거나 100 초과면 RangeError 를 던진다\"\n</current-issue>",
-      "state": "running",
-      "reply": "",
-      "activity": "",
+      "state": "done",
+      "reply": "이 대화에서 저는 코드를 읽기만 하고 고치지 않아요. 그래서 UI는 제가 구현하지 않고, 코딩 에이전트가 받아 갈 이슈로 만들어 드릴게요.\n\n## 쓸 수 있는 스킬\n\n| 스킬 | UI 작업에서 하는 일 |\n|---|---|\n| `agentic-coding` | 코드를 쓰고 고치는 모든 작업의 기본 규칙이에요. 작게 나눠 단계마다 확인하고, 설계 결정은 사용자에게 묻고, 확인한 것과 못한 것을 나눠 보고해요. |\n| `minimal-tests` | UI가 부르는 계산 로직에 테스트를 최소한으로 붙여요. |\n| `commit-convention`, `commit-splitting` | `<type>:<제목>` 형식으로 커밋하고, 기능과 리팩터링 커밋을 나눠요. |\n| `code-reviewer` | 만든 코드를 처음 보는 사람 눈으로 리뷰해요. |\n| `markdown-style` | README나 `brain/` 문서를 쓸 때 형식을 맞춰요. |\n| `claude-issue` | 다듬은 초안을 이 저장소 Issues 탭에 올려요. 올리는 건 직접 요청하실 때만 해요. |\n\n`dataviz`는 차트용 스킬이라 이번 UI에는 필요 없어 보여요.\n\n## 먼저 정해야 할 것\n\n1. **UI 형태**: `CLAUDE.md`가 외부 의존성 금지, Node 내장 모듈만 쓰기를 정했어요. 그래서 아래 두 안이 현실적이에요.\n   - (가) `index.html`과 바닐라 JS로 `src/cart.js`를 브라우저에서 바로 불러 쓰는 정적 페이지예요.\n   - (나) `node:http`로 페이지를 내주는 작은 서버예요.\n   \n   저는 (가)를 추천해요. 서버가 없어서 PR 하나로 끝내기 쉬워요.\n2. **화면 범위**: 상품 목록과 수량 입력, 합계, 할인율 입력, 원화 표기 결과까지 한 화면에 넣을까요?\n3. **현재 초안**: `applyDiscount` 검증 이슈는 그대로 두고, UI는 별도 이슈로 낼까요? 저는 나누는 쪽을 권해요. 그러면 UI에서 잘못된 할인율이 들어와도 에러로 처리돼요.\n\n답해 주시면 UI 이슈 초안을 `<issue>` 블록으로 내 드릴게요.",
+      "activity": "💬 이 대화에서 저는 코드를 읽기만 하고 고치지 않아요. 그래서 UI는 제가 구현하지 않고, 코딩 에이전트가 받아 갈 이슈로 만들어 드릴게요. ## 쓸 수 있는 스킬…\n✅ 완료  (턴 1)",
       "commits": []
     }
   ]
