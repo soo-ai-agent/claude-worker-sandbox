@@ -1,0 +1,35 @@
+# Eval — 스킬이나 평가 사례를 고치면 .claude/evals/<스킬> 의 사례로 스킬을 채점해요.
+#   PR: 기본 브랜치의 마지막 결과보다 점수가 떨어지면 체크가 실패해요. 브랜치 보호에서 이 체크를 필수로 두면 병합을 막아요.
+#   기본 브랜치: 결과를 claude-eval 브랜치에 쌓아요. 대시보드의 「Eval」 화면이 읽어요.
+#   엔진 저장소 주소(soo-ai-agent/claude-issue-worker)는 실제 GitHub 주소로 바꿔요.
+
+name: claude-eval
+
+on:
+  pull_request:
+    paths: [".claude/skills/**", ".claude/evals/**"]
+  push:
+    branches: [main] # 기본 브랜치 이름으로 바꿔요
+    paths: [".claude/skills/**", ".claude/evals/**"]
+  # 엔진의 일꾼은 github.token 으로 PR 을 열어 pull_request 가 뜨지 않아요. 그래서 PR 브랜치에서 pr_number 를 주고 이걸 띄워요
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 결과를 남길 PR 번호. 비우면 기본 브랜치 결과로 채점해요
+        type: string
+        default: ""
+
+jobs:
+  eval:
+    permissions:
+      contents: write # 결과를 claude-eval 브랜치에 쌓아요. PR 결과는 pr 폴더에 따로 둬요(포크에서 온 PR 은 못 써서 건너뛰어요)
+      pull-requests: write
+      issues: write
+    uses: soo-ai-agent/claude-issue-worker/.github/workflows/eval.yml@main
+    with:
+      pr_number: ${{ github.event.pull_request.number || inputs.pr_number || '' }}
+      save: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_SKILLS_TOKEN: ${{ secrets.CLAUDE_SKILLS_TOKEN }} # 선택. 비공개 공유 스킬 저장소를 읽을 토큰

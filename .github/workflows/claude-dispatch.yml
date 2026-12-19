@@ -1,0 +1,66 @@
+# 착수와 정리 — 이슈가 바뀌거나 역할 하나가 끝날 때마다 claude 라벨 이슈를 확인해 하나씩 일꾼에게 넘기고,
+#   끝난 작업을 정리해요.
+#   엔진 저장소 주소(soo-ai-agent/claude-issue-worker)는 실제 GitHub 주소로 바꿔요.
+
+name: claude-dispatch
+
+on:
+  # 사람이 이슈에 라벨을 붙이거나 본문을 고치거나 코멘트를 달면 바로 돌아요.
+  #   이슈를 닫아도 돌아 정리가 그 이슈의 열린 PR 을 바로 닫아요(작업 중이면 끝난 뒤에)
+  issues:
+    types: [labeled, edited, reopened, closed]
+  issue_comment:
+    types: [created]
+  # 보조예요 — GitHub 은 예약을 제때 띄운다고 보장하지 않아요. 몇 시간씩 건너뛰기도 해요
+  schedule:
+    - cron: "*/10 * * * *"
+  # 일꾼, 테스터, 리뷰어가 끝날 때 이 워크플로를 직접 띄워요
+  workflow_dispatch:
+
+# 두 실행이 겹치면 같은 순간에 서로 다른 이슈를 착수할 수 있어요 — 하나씩 돌려요
+concurrency:
+  group: claude-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    permissions:
+      contents: read
+      issues: write
+      actions: write # 일꾼 워크플로를 띄워요
+    uses: soo-ai-agent/claude-issue-worker/.github/workflows/dispatch.yml@main
+
+  cleanup:
+    # 착수가 먼저예요 — 머지된 이슈에 사람이 추가 요청을 남겼으면 착수가 작업 중으로 표시한 뒤에 정리가 봐야 닫지 않아요
+    needs: dispatch
+    if: always()
+    permissions:
+      contents: write # 닫은 PR 의 브랜치를 지워요
+      issues: write
+      pull-requests: write
+    uses: soo-ai-agent/claude-issue-worker/.github/workflows/cleanup.yml@main
+
+  # 지켜보기 — 사용량 한도로 멈춘 실행을 리셋 뒤 다시 돌리고, 리뷰를 통과한 PR 의 CI 를 봐요.
+  #   CI 가 실패하면 일꾼에게 고치게 하고, 통과하면 병합 관문(CLAUDE_AUTO_MERGE)을 봐요
+  watch:
+    needs: dispatch
+    if: always()
+    permissions:
+      contents: write # 병합 관문이 머지해요(CLAUDE_AUTO_MERGE: "on" 일 때만)
+      issues: write
+      pull-requests: write
+      checks: read
+      statuses: read
+      actions: write # 멈춘 실행을 다시 돌리고, CI 실패를 고칠 일꾼을 띄워요
+    uses: soo-ai-agent/claude-issue-worker/.github/workflows/watch.yml@main
+
+  # 대시보드 — 주석을 풀면 claude-dispatch 가 돌 때마다 GitHub Pages 에 대시보드 파일을 올려요.
+  #   먼저 저장소 Settings > Pages 의 Source 를 "GitHub Actions" 로 바꿔요.
+  #   올리는 파일에는 저장소 내용이 없어요. 페이지를 연 사람이 넣은 토큰으로 GitHub 에서 읽어요.
+  status:
+    needs: cleanup
+    if: always()
+    permissions:
+      pages: write
+      id-token: write
+    uses: soo-ai-agent/claude-issue-worker/.github/workflows/status.yml@main
