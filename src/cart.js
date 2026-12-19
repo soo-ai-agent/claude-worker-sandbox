@@ -16,5 +16,5 @@ export function formatPrice(amount) {
   if (!Number.isInteger(amount) || amount < 0) {
     throw new RangeError(`amount 는 0 이상의 정수여야 해요: ${amount}`);
   }
-  return `${new Intl.NumberFormat("ko-KR").format(amount)}원`;
+  return `${new Intl.NumberFormat("ko-KR").format(amount + 0)}원`;
 }
