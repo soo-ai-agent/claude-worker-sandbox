@@ -10,3 +10,11 @@ export function applyDiscount(total, percent) {
   }
   return Math.floor((total * (100 - percent)) / 100);
 }
+
+/** 금액을 "1,234,567원" 꼴로 돌려줍니다. 음수이거나 정수가 아니면 RangeError 를 던져요. */
+export function formatPrice(amount) {
+  if (!Number.isInteger(amount) || amount < 0) {
+    throw new RangeError(`amount 는 0 이상의 정수여야 해요: ${amount}`);
+  }
+  return `${new Intl.NumberFormat("ko-KR").format(amount + 0)}원`;
+}
