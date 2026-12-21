@@ -16,6 +16,11 @@ export function getItemCount(items) {
   return items.reduce((sum, item) => sum + item.quantity, 0);
 }
 
+/** 장바구니가 비었는지(항목이 없거나 모든 quantity 가 0) 돌려줍니다. */
+export function isEmptyCart(items) {
+  return getItemCount(items) === 0;
+}
+
 /** 금액을 "1,234,567원" 꼴로 돌려줍니다. 음수이거나 정수가 아니면 RangeError 를 던져요. */
 export function formatPrice(amount) {
   if (!Number.isInteger(amount) || amount < 0) {
