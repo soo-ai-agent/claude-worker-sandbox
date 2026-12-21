@@ -5,6 +5,10 @@
 - 코드: `src/`, 테스트: `test/` (`npm test`)
 - 대시보드: https://soo-ai-agent.github.io/claude-worker-sandbox/
 
+## 함수 목록
+
+- `isEmpty(items)`: `src/cart.js` 에서 `items` 에 항목이 하나도 없으면 `true` 를 돌려줘요.
+
 ## UI 실행
 
 `ui/` 에 장바구니 화면(React, Vite)이 있어요.  
