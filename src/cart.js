@@ -34,6 +34,11 @@ export function getShippingFee(items) {
   return getTotal(items) < 30000 ? 3000 : 0;
 }
 
+/** 장바구니 합계에 배송비를 더한 값을 원 단위로 돌려줍니다. */
+export function getTotalWithShipping(items) {
+  return getTotal(items) + getShippingFee(items);
+}
+
 /** 금액을 "1,234,567원" 꼴로 돌려줍니다. 음수이거나 정수가 아니면 RangeError 를 던져요. */
 export function formatPrice(amount) {
   if (!Number.isInteger(amount) || amount < 0) {
