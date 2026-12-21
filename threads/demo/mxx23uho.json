@@ -24,8 +24,13 @@
       "prompt": "방금 만든 isEmpty 를 README 의 함수 목록에도 한 줄 적어 줘.",
       "state": "running",
       "reply": "",
-      "activity": "",
-      "commits": []
+      "activity": "→ Bash  cat README.md && ls\n→ Bash  grep -n \"export\" src/*.js; grep -rn \"isEmptyCart\\|getItemCount\" --incl…\n→ Edit  /home/runner/work/claude-worker-sandbox/claude-worker-sandbox/README.m…\n→ Bash  git add README.md && git commit -q -m \"docs:README 함수 목록에 isEmpty 추가 C…",
+      "commits": [
+        {
+          "sha": "df1d086d2469559f36077ca434e6897f2e2c7932",
+          "message": "docs:README 함수 목록에 isEmpty 추가"
+        }
+      ]
     }
   ]
 }
