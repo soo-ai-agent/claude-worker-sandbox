@@ -22,9 +22,9 @@
       "run": 50767836864,
       "at": "2026-12-21T09:15:40.131Z",
       "prompt": "방금 만든 isEmpty 를 README 의 함수 목록에도 한 줄 적어 줘.",
-      "state": "running",
-      "reply": "",
-      "activity": "→ Bash  cat README.md && ls\n→ Bash  grep -n \"export\" src/*.js; grep -rn \"isEmptyCart\\|getItemCount\" --incl…\n→ Edit  /home/runner/work/claude-worker-sandbox/claude-worker-sandbox/README.m…\n→ Bash  git add README.md && git commit -q -m \"docs:README 함수 목록에 isEmpty 추가 C…",
+      "state": "done",
+      "reply": "README에 `isEmpty` 한 줄을 적고 커밋했습니다. 커밋은 `df1d086 docs:README 함수 목록에 isEmpty 추가`입니다. 문서만 고쳐서 `npm test`는 돌리지 않았습니다.\n\n- **함수 목록이 없었습니다:** README에는 원래 함수 목록 절이 없었습니다. 그래서 `## 함수 목록` 절을 새로 만들고 `isEmpty(items)` 한 줄만 넣었습니다. 항목은 \"`src/cart.js` 에서 `items` 에 항목이 하나도 없으면 `true` 를 돌려줘요.\"입니다.\n- **나머지 함수는 안 적었습니다:** `getTotal`, `applyDiscount`, `getItemCount`, `isEmptyCart`, `formatPrice`는 요청 범위 밖이라 적지 않았습니다. 이 함수들도 목록에 넣을지는 정해 주세요.",
+      "activity": "→ Bash  cat README.md && ls\n→ Bash  grep -n \"export\" src/*.js; grep -rn \"isEmptyCart\\|getItemCount\" --incl…\n→ Edit  /home/runner/work/claude-worker-sandbox/claude-worker-sandbox/README.m…\n→ Bash  git add README.md && git commit -q -m \"docs:README 함수 목록에 isEmpty 추가 C…\n💬 README에 `isEmpty` 한 줄을 적고 커밋했습니다. 커밋은 `df1d086 docs:README 함수 목록에 isEmpty 추가`입니다. 문서만 고쳐서 …\n✅ 완료  (턴 5)",
       "commits": [
         {
           "sha": "df1d086d2469559f36077ca434e6897f2e2c7932",
