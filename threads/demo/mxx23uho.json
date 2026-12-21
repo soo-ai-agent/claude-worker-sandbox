@@ -10,7 +10,7 @@
       "prompt": "src/cart.js 에 장바구니가 비었는지 알려 주는 isEmpty(items) 함수를 추가해 줘. 짧은 JSDoc 도 달아 줘.",
       "state": "running",
       "reply": "",
-      "activity": "",
+      "activity": "→ Bash  cat src/cart.js; ls test tests 2>/dev/null; cat package.json\n→ Bash  head -20 test/cart.test.js; grep -n isEmptyCart test/*.js\n→ Bash  python3 - <<'E' p='src/cart.js' s=open(p).read() m=\"/** 금액을 \\\"1,234,56…\n⚠ 도구 오류  This Bash command contains multiple operations. The following part req…",
       "commits": []
     }
   ]
