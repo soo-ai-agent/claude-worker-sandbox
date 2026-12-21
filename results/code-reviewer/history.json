@@ -52,5 +52,24 @@
     "allGatesPass": 0.8,
     "judgeRepro": 0.875,
     "latencyP50": 23
+  },
+  {
+    "sha": "dcb7600e84258f27e3d64f3b56c69e1111603198",
+    "at": "2026-12-21T05:28:07.293Z",
+    "model": "sonnet",
+    "judgeModel": "haiku",
+    "runs": 3,
+    "costUsd": 1.5540712,
+    "partial": false,
+    "overall": 0.8444444444444444,
+    "criteria": {
+      "detect": 0.6666666666666666,
+      "evidence": 0.7333333333333333,
+      "fp": 1
+    },
+    "gatePassRate": 0.8333333333333334,
+    "allGatesPass": 0.6,
+    "judgeRepro": 0.9166666666666666,
+    "latencyP50": 24
   }
 ]
