@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, getTotalQuantity } from "../src/cart.js";
+import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, getTotalQuantity, getShippingFee, getTotalWithShipping } from "../src/cart.js";
 
 test("항목마다 가격과 수량을 곱해 더한다", () => {
   assert.equal(getTotal([{ price: 1000, quantity: 2 }, { price: 500, quantity: 1 }]), 2500);
@@ -61,4 +61,20 @@ test("빈 장바구니의 총 수량은 0 이다", () => {
 
 test("수량이 2 와 3 인 항목의 총 수량은 5 다", () => {
   assert.equal(getTotalQuantity([{ quantity: 2 }, { quantity: 3 }]), 5);
+});
+
+test("합계가 29999원이면 배송비는 3000원이다", () => {
+  assert.equal(getShippingFee([{ price: 29999, quantity: 1 }]), 3000);
+});
+
+test("합계가 정확히 30000원이면 배송비는 0원이다", () => {
+  assert.equal(getShippingFee([{ price: 30000, quantity: 1 }]), 0);
+});
+
+test("빈 장바구니의 배송비는 0원이다", () => {
+  assert.equal(getShippingFee([]), 0);
+});
+
+test("배송비를 더한 합계는 상품 합계 2000원에 배송비 3000원을 더한 5000원이다", () => {
+  assert.equal(getTotalWithShipping([{ price: 1000, quantity: 2 }]), 5000);
 });
