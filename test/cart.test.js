@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getTotal, applyDiscount, formatPrice } from "../src/cart.js";
+import { getTotal, applyDiscount, formatPrice, getItemCount } from "../src/cart.js";
 
 test("항목마다 가격과 수량을 곱해 더한다", () => {
   assert.equal(getTotal([{ price: 1000, quantity: 2 }, { price: 500, quantity: 1 }]), 2500);
@@ -36,4 +36,12 @@ test("음수이거나 정수가 아닌 금액은 RangeError 를 던진다", () =
 
 test("음의 0 을 넣으면 부호 없이 0원을 돌려준다", () => {
   assert.equal(formatPrice(-0), "0원");
+});
+
+test("빈 장바구니의 전체 수량은 0 이다", () => {
+  assert.equal(getItemCount([]), 0);
+});
+
+test("수량이 2 와 3 인 항목의 전체 수량은 5 다", () => {
+  assert.equal(getItemCount([{ quantity: 2 }, { quantity: 3 }]), 5);
 });
