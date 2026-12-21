@@ -1,0 +1,17 @@
+{
+  "workspace": "demo",
+  "branch": "workspace/demo",
+  "folder": "",
+  "title": "src/cart.js 에 장바구니가 비었는지 알려 주는 isEmpty(items) 함수를 추가해 줘. 짧은 ",
+  "turns": [
+    {
+      "run": 50767371782,
+      "at": "2026-12-21T09:12:47.623Z",
+      "prompt": "src/cart.js 에 장바구니가 비었는지 알려 주는 isEmpty(items) 함수를 추가해 줘. 짧은 JSDoc 도 달아 줘.",
+      "state": "running",
+      "reply": "",
+      "activity": "",
+      "commits": []
+    }
+  ]
+}
