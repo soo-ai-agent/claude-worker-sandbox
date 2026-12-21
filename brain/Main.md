@@ -25,6 +25,7 @@ stack:
 | 2026-12-19 | 장바구니 UI 뼈대      | [[2026-12-19 장바구니 UI 뼈대]] |
 | 2026-12-21 | getItemCount 추가     | [[2026-12-21 getItemCount 추가]] |
 | 2026-12-21 | isEmptyCart 추가      | [[2026-12-21 isEmptyCart 추가]] |
+| 2026-12-21 | getTotalQuantity 추가 | [[2026-12-21 getTotalQuantity 추가]] |
 
 ## 결정과 구조
 
