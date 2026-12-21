@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart } from "../src/cart.js";
+import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, isEmpty } from "../src/cart.js";
 
 test("항목마다 가격과 수량을 곱해 더한다", () => {
   assert.equal(getTotal([{ price: 1000, quantity: 2 }, { price: 500, quantity: 1 }]), 2500);
@@ -53,4 +53,9 @@ test("항목이 없는 장바구니는 비어 있다", () => {
 test("수량이 0 인 항목만 있으면 비어 있고, 수량이 1 이면 비어 있지 않다", () => {
   assert.equal(isEmptyCart([{ quantity: 0 }]), true);
   assert.equal(isEmptyCart([{ quantity: 1 }]), false);
+});
+
+test("항목이 없으면 isEmpty 는 true, 있으면 false 이다", () => {
+  assert.equal(isEmpty([]), true);
+  assert.equal(isEmpty([{ quantity: 0 }]), false);
 });
