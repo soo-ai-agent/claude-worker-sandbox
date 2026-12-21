@@ -26,6 +26,7 @@ stack:
 | 2026-12-21 | getItemCount 추가     | [[2026-12-21 getItemCount 추가]] |
 | 2026-12-21 | isEmptyCart 추가      | [[2026-12-21 isEmptyCart 추가]] |
 | 2026-12-21 | getTotalQuantity 추가 | [[2026-12-21 getTotalQuantity 추가]] |
+| 2026-12-21 | 배송비 추가           | [[2026-12-21 배송비 추가]] |
 
 ## 결정과 구조
 
