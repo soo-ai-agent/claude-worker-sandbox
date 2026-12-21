@@ -11,6 +11,11 @@ export function applyDiscount(total, percent) {
   return Math.floor((total * (100 - percent)) / 100);
 }
 
+/** 장바구니 항목의 quantity 를 모두 더한 전체 수량을 돌려줍니다. */
+export function getItemCount(items) {
+  return items.reduce((sum, item) => sum + item.quantity, 0);
+}
+
 /** 금액을 "1,234,567원" 꼴로 돌려줍니다. 음수이거나 정수가 아니면 RangeError 를 던져요. */
 export function formatPrice(amount) {
   if (!Number.isInteger(amount) || amount < 0) {
