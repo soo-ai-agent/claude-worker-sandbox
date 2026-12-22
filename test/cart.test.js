@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, getTotalQuantity, getShippingFee, getTotalWithShipping, getTax, getTotalWithTax, applyCoupon } from "../src/cart.js";
+import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, getTotalQuantity, getShippingFee, getTotalWithShipping, getTax, getTotalWithTax, applyCoupon, getCartMessage } from "../src/cart.js";
 
 test("항목마다 가격과 수량을 곱해 더한다", () => {
   assert.equal(getTotal([{ price: 1000, quantity: 2 }, { price: 500, quantity: 1 }]), 2500);
@@ -105,4 +105,14 @@ test("10000원에 3000원 쿠폰을 적용하면 7000원이다", () => {
 
 test("쿠폰 금액이 합계보다 크면 0원이다", () => {
   assert.equal(applyCoupon(2000, 3000), 0);
+});
+
+test("항목이 없거나 수량이 모두 0 이면 장바구니가 비어 있다고 안내한다", () => {
+  for (const items of [[], [{ quantity: 0 }, { quantity: 0 }]]) {
+    assert.equal(getCartMessage(items), "장바구니가 비어 있어요", JSON.stringify(items));
+  }
+});
+
+test("수량이 2 와 1 인 항목이 담겨 있으면 상품 3개가 담겨 있다고 안내한다", () => {
+  assert.equal(getCartMessage([{ quantity: 2 }, { quantity: 1 }]), "상품 3개가 담겨 있어요");
 });
