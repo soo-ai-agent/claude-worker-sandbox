@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, getTotalQuantity, getShippingFee, getTotalWithShipping, getTax, getTotalWithTax } from "../src/cart.js";
+import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, getTotalQuantity, getShippingFee, getTotalWithShipping, getTax, getTotalWithTax, applyCoupon } from "../src/cart.js";
 
 test("항목마다 가격과 수량을 곱해 더한다", () => {
   assert.equal(getTotal([{ price: 1000, quantity: 2 }, { price: 500, quantity: 1 }]), 2500);
@@ -87,4 +87,12 @@ test("세금은 합계에 세율을 곱해 원 단위로 내림한다", () => {
 
 test("최종 금액은 상품 합계 999원에 세금 99원만 더한 1098원이다", () => {
   assert.equal(getTotalWithTax([{ price: 333, quantity: 3 }], 0.1), 1098);
+});
+
+test("10000원에 3000원 쿠폰을 적용하면 7000원이다", () => {
+  assert.equal(applyCoupon(10000, 3000), 7000);
+});
+
+test("쿠폰 금액이 합계보다 크면 0원이다", () => {
+  assert.equal(applyCoupon(2000, 3000), 0);
 });
