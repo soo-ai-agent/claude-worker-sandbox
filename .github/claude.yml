@@ -110,8 +110,9 @@ CLAUDE_REVIEW_SKILLS: "code-reviewer"
 # CLAUDE_CONTRACT_PROJECT: "OWNER/api"
 
 # 테스트용 작업 저장소 설정
-CLAUDE_TEST_COMMAND: "npm test"
-CLAUDE_TEST_PATHS: "test/**"
+CLAUDE_TEST_COMMAND: "npm install --no-package-lock && npm test && npx playwright install --with-deps chromium && npx playwright test"
+CLAUDE_TEST_PATHS: "test/* e2e/*"
+CLAUDE_TEST_CAPTURE_DIR: "test-results"
 CLAUDE_SKILLS_REPO: "soo-ai-agent/agent-skills"
 CLAUDE_SKILLS_REF: "f21d7ef47665c9b0dd39dd65a4d71733533d431e"
 CLAUDE_SKILLS_GROUPS: "common"
