@@ -10,6 +10,7 @@ export default function App() {
     <main>
       <h1>장바구니</h1>
       <p>합계: {formatPrice(getTotal(SAMPLE_ITEMS))}</p>
+      <hr />
       <p>담긴 상품: {getTotalQuantity(SAMPLE_ITEMS)}개</p>
     </main>
   );
