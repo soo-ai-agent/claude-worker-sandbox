@@ -41,6 +41,14 @@ export function getTotalQuantity(items) {
   return getItemCount(items);
 }
 
+/** 장바구니 상태를 알려 주는 한 줄 안내 문구를 돌려줍니다. 개수는 quantity 의 합이에요. */
+export function getCartMessage(items) {
+  if (isEmptyCart(items)) {
+    return "장바구니가 비어 있어요";
+  }
+  return `상품 ${getItemCount(items)}개가 담겨 있어요`;
+}
+
 /** 배송비를 원 단위로 돌려줍니다. 빈 장바구니이거나 합계가 30000원 이상이면 0 이에요. */
 export function getShippingFee(items) {
   if (isEmptyCart(items)) {
