@@ -1,0 +1,39 @@
+# claude-log role=review run=50932164314 attempt=1 target=pr#16 status=success started=2026-12-22T00:09:35Z finished=2026-12-22T00:10:09Z
+공유 스킬을 이었어요(soo-ai-agent/agent-skills@f21d7ef47665c9b0dd39dd65a4d71733533d431e): agentic-coding code-reviewer commit-convention commit-splitting markdown-style
+── 1/3 준비 — PR 과 바뀐 부분, 규칙 파일
+From https://github.com/soo-ai-agent/claude-worker-sandbox
+ * branch            main       -> FETCH_HEAD
+영향 범위: 바뀐 파일 4개 중 추적한 것 2개 → 영향 2개 (테스트 0개) · 2단계 · 빠진 것 없음
+── 2/3 검토 — Claude 가 바뀐 부분을 읽어요
+→ Read  src/cart.js
+→ Read  brain/Main.md
+→ Grep  applyCoupon|cart\.js
+→ Glob  brain/**/*.md
+→ Glob  .claude/skills/**/*.md
+→ Glob  /tmp/claude-skills
+→ Read  ui/src/App.jsx
+→ Read  brain/개발일지/2026-12-22 장바구니 쿠폰 적용.md
+💬 VERDICT: APPROVED ## 지적 머지 전에 고쳐야 할 지적은 없습니다. 아래 두 건은 판정을 막지 않는 참고 사항입니다. 1. [참고] `src/car…
+✅ 완료  (턴 9)
+VERDICT: APPROVED
+
+## 지적
+
+머지 전에 고쳐야 할 지적은 없습니다. 아래 두 건은 판정을 막지 않는 참고 사항입니다.
+
+1. [참고] `src/cart.js:15` `applyCoupon` 의 첫 낱말 `apply` 는 `code-reviewer` 스킬의 "쉬운 동사 목록"에 없습니다.
+   이 이름은 명세가 `applyCoupon(total, amount)` 로 정했고 기존 `applyDiscount` 와도 짝이 맞으므로, 이번에는 바꾸지 않는 것이 맞습니다.
+   이름을 바꾸려면 명세부터 고쳐야 하며, 예를 들면 `getCouponTotal` 입니다.
+2. [참고] `brain/개발일지/2026-12-22 장바구니 쿠폰 적용.md:14` 한 줄에 두 문장이 있습니다 (`markdown-style` 「문단과 줄바꿈」).
+   "요청이에요." 뒤에 공백 두 칸을 두고 줄을 바꾸면 됩니다.
+
+확인한 내용은 다음과 같습니다.
+
+- **완료 기준:** `Math.max(total - amount, 0)` 은 코드상 `applyCoupon(10000, 3000)` 에 `7000`, `applyCoupon(2000, 3000)` 에 `0` 을 돌려줍니다.
+- **범위:** 기존 함수의 동작은 바뀌지 않았고, `.github/` 와 `.claude/` 변경은 없으며, 명세에 없는 기능도 덧붙지 않았습니다.
+- **영향 범위:** 1홉 `ui/src/App.jsx` 는 `formatPrice` 와 `getTotal` 만 import 하므로 이 변경으로 깨지지 않습니다.
+
+## 확인하지 못한 것
+
+- 명령을 실행할 수 없어 `npm test` 를 직접 돌리지 못했습니다. 완료 기준 "루트에서 `npm test` 가 통과한다"는 확인하지 못했습니다.
+- 개발일지의 "기존 테스트 19개 통과"는 작성자의 보고이며 재현하지 않았습니다.── 3/3 판정 올리기 — 리뷰 코멘트, 다음 역할
