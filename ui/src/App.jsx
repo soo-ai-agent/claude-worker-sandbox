@@ -12,7 +12,7 @@ export default function App() {
       <p>합계: {formatPrice(getTotal(SAMPLE_ITEMS))}</p>
       <hr />
       <p>담긴 상품: {getTotalQuantity(SAMPLE_ITEMS)}개</p>
-      <p>{getCartMessage(SAMPLE_ITEMS)}</p>
+      <p><strong>{getCartMessage(SAMPLE_ITEMS)}</strong></p>
     </main>
   );
 }
