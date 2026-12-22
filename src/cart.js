@@ -11,6 +11,11 @@ export function applyDiscount(total, percent) {
   return Math.floor((total * (100 - percent)) / 100);
 }
 
+/** total 에서 정액 쿠폰 amount 를 뺀 값을 원 단위로 돌려줍니다. 0 아래로는 내려가지 않아요. */
+export function applyCoupon(total, amount) {
+  return Math.max(total - amount, 0);
+}
+
 /** 장바구니 항목의 quantity 를 모두 더한 전체 수량을 돌려줍니다. */
 export function getItemCount(items) {
   return items.reduce((sum, item) => sum + item.quantity, 0);
