@@ -10,3 +10,8 @@ test("장바구니 화면에 담긴 상품의 전체 수량이 보인다", async
   await page.goto("/");
   await expect(page.getByText("담긴 상품: 3개")).toBeVisible();
 });
+
+test("장바구니 화면에 담긴 상품 개수를 알려 주는 안내 문구가 보인다", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("상품 3개가 담겨 있어요")).toBeVisible();
+});
