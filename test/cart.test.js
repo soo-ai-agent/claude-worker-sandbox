@@ -78,3 +78,13 @@ test("빈 장바구니의 배송비는 0원이다", () => {
 test("배송비를 더한 합계는 상품 합계 2000원에 배송비 3000원을 더한 5000원이다", () => {
   assert.equal(getTotalWithShipping([{ price: 1000, quantity: 2 }]), 5000);
 });
+
+test("수량이 음수이거나 정수가 아니면 합계를 내지 않고 RangeError 를 던진다", () => {
+  for (const quantity of [-1, 1.5]) {
+    assert.throws(() => getTotal([{ price: 1000, quantity }]), RangeError, `quantity=${quantity}`);
+  }
+});
+
+test("수량이 0 인 항목은 오류 없이 합계 0원이다", () => {
+  assert.equal(getTotal([{ price: 1000, quantity: 0 }]), 0);
+});
