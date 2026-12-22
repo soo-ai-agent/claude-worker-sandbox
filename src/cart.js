@@ -21,6 +21,11 @@ export function applyDiscount(total, percent) {
   return Math.floor((total * (100 - percent)) / 100);
 }
 
+/** total 에서 정액 쿠폰 amount 를 뺀 값을 원 단위로 돌려줍니다. 0 아래로는 내려가지 않아요. */
+export function applyCoupon(total, amount) {
+  return Math.max(total - amount, 0);
+}
+
 /** 장바구니 항목의 quantity 를 모두 더한 전체 수량을 돌려줍니다. */
 export function getItemCount(items) {
   return items.reduce((sum, item) => sum + item.quantity, 0);
@@ -47,6 +52,17 @@ export function getShippingFee(items) {
 /** 장바구니 합계에 배송비를 더한 값을 원 단위로 돌려줍니다. */
 export function getTotalWithShipping(items) {
   return getTotal(items) + getShippingFee(items);
+}
+
+/** total 에 세율 rate 를 곱한 세금을 원 단위(내림)로 돌려줍니다. */
+export function getTax(total, rate) {
+  return Math.floor(total * rate);
+}
+
+/** 장바구니 합계에 세금을 더한 최종 금액을 원 단위로 돌려줍니다. */
+export function getTotalWithTax(items, rate) {
+  const total = getTotal(items);
+  return total + getTax(total, rate);
 }
 
 /** 금액을 "1,234,567원" 꼴로 돌려줍니다. 음수이거나 정수가 아니면 RangeError 를 던져요. */
