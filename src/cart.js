@@ -44,6 +44,12 @@ export function getTax(total, rate) {
   return Math.floor(total * rate);
 }
 
+/** 장바구니 합계에 세금을 더한 최종 금액을 원 단위로 돌려줍니다. */
+export function getTotalWithTax(items, rate) {
+  const total = getTotal(items);
+  return total + getTax(total, rate);
+}
+
 /** 금액을 "1,234,567원" 꼴로 돌려줍니다. 음수이거나 정수가 아니면 RangeError 를 던져요. */
 export function formatPrice(amount) {
   if (!Number.isInteger(amount) || amount < 0) {
