@@ -1,0 +1,7 @@
+import { test, expect } from "@playwright/test";
+
+test("장바구니 화면에 제목과 합계가 보인다", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "장바구니" })).toBeVisible();
+  await expect(page.getByText("합계: 3,234원")).toBeVisible();
+});
