@@ -39,6 +39,11 @@ export function getTotalWithShipping(items) {
   return getTotal(items) + getShippingFee(items);
 }
 
+/** total 에 세율 rate 를 곱한 세금을 원 단위(내림)로 돌려줍니다. */
+export function getTax(total, rate) {
+  return Math.floor(total * rate);
+}
+
 /** 금액을 "1,234,567원" 꼴로 돌려줍니다. 음수이거나 정수가 아니면 RangeError 를 던져요. */
 export function formatPrice(amount) {
   if (!Number.isInteger(amount) || amount < 0) {
