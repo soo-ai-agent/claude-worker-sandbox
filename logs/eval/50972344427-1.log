@@ -1,0 +1,25 @@
+# claude-log role=eval run=50972344427 attempt=1 target=- status=success started=2026-12-22T04:29:07Z finished=2026-12-22T04:31:01Z
+공유 스킬을 이었어요(soo-ai-agent/agent-skills@f21d7ef47665c9b0dd39dd65a4d71733533d431e): agentic-coding code-reviewer commit-convention commit-splitting markdown-style
+공유 스킬을 이었어요(soo-ai-agent/agent-skills@f21d7ef47665c9b0dd39dd65a4d71733533d431e): agentic-coding code-reviewer commit-convention commit-splitting markdown-style
+Wrote /tmp/skill-eval/code-reviewer/result.json
+Report: /tmp/skill-eval/code-reviewer/report.html
+## 🧪 Eval — code-reviewer
+
+✅ 통과
+
+| 기준 | 이전 | 지금 | 변화 |
+|---|---:|---:|---:|
+| 결함 탐지 | 67% | 67% | ±0 |
+| 오탐 없음 | 100% | 100% | ±0 |
+| 근거 정확성 | 73% | 67% | -7%p |
+| **전체** | 84% | **82%** | -2%p |
+
+| 사례 | 이전 | 지금 | 실패한 채점 |
+|---|---:|---:|---|
+| detect-bug | 100% | 100% | 없음 |
+| detect-comment | 33% | 11% | detect-comment, evidence-grounded, evidence-location |
+| detect-name | 89% | 100% | 없음 |
+| fp-clean | 100% | 100% | 없음 |
+| fp-preexisting | 100% | 100% | 없음 |
+
+모델 sonnet · 채점 haiku · 사례당 3회 · $1.60
