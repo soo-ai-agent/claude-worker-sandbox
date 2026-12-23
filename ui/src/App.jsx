@@ -1,4 +1,4 @@
-import { formatPrice, getCartMessage, getTotal,getTotalQuantity } from "../../src/cart.js";
+import { formatPrice, getCartMessage, getKindCount, getTotal,getTotalQuantity } from "../../src/cart.js";
 
 const SAMPLE_ITEMS = [
   { name: "사과", price: 1000, quantity: 2 },
@@ -13,6 +13,7 @@ export default function App() {
       <hr />
       <p>담긴 상품: {getTotalQuantity(SAMPLE_ITEMS)}개</p>
       <p><strong>{getCartMessage(SAMPLE_ITEMS)}</strong></p>
+      <p>상품 종류 {getKindCount(SAMPLE_ITEMS)}가지</p>
     </main>
   );
 }
