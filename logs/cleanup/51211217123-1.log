@@ -1,0 +1,6 @@
+# claude-log role=cleanup run=51211217123 attempt=1 target=- status=success started=2026-12-23T00:45:08Z finished=2026-12-23T00:45:10Z
+착수한 열린 이슈 1개를 봐요
+issue #27: 열린 PR 이 있어 그대로 둬요
+열린 PR 1개를 봐요
+PR #28: 이슈 #27 가 열려 있어 그대로 둬요
+정리할 것이 없어요 (이슈 1개, PR 1개 확인)
