@@ -41,6 +41,11 @@ export function getTotalQuantity(items) {
   return getItemCount(items);
 }
 
+/** 장바구니에 담긴 상품의 종류 수(항목 수)를 돌려줍니다. 빈 배열이면 0 이에요. */
+export function getKindCount(items) {
+  return items.length;
+}
+
 /** 장바구니 상태를 알려 주는 한 줄 안내 문구를 돌려줍니다. 개수는 quantity 의 합이에요. */
 export function getCartMessage(items) {
   if (isEmptyCart(items)) {
