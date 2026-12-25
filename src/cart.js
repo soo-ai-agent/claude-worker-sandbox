@@ -46,6 +46,14 @@ export function getKindCount(items) {
   return items.length;
 }
 
+/** 가장 비싼 항목의 이름을 돌려줍니다. 값이 같으면 먼저 나온 항목이고, 빈 배열이면 null 이에요. */
+export function getMostExpensiveItemName(items) {
+  if (items.length === 0) {
+    return null;
+  }
+  return items.reduce((mostExpensive, item) => (item.price > mostExpensive.price ? item : mostExpensive)).name;
+}
+
 /** 장바구니 상태를 알려 주는 한 줄 안내 문구를 돌려줍니다. 개수는 quantity 의 합이에요. */
 export function getCartMessage(items) {
   if (isEmptyCart(items)) {
