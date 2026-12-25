@@ -19,7 +19,7 @@
 # CLAUDE_SKILLS_GROUPS: "common,react" # 쉼표로 나눠요. 비우면 모든 그룹
 
 # 일꾼이 PR 을 올릴 브랜치. 비우면 저장소의 기본 브랜치예요. 그 브랜치는 미리 만들어 둬요.
-# CLAUDE_BASE_BRANCH: "develop"
+CLAUDE_BASE_BRANCH: "develop"
 
 # 구현 노드(code)의 지시문. 작업 지시 앞에 붙어요.
 # CLAUDE_NODE_CODE: |
@@ -88,7 +88,7 @@ CLAUDE_REVIEW_SKILLS: "code-reviewer"
 
 # 병합 관문. off 는 관문 없이 통과 라벨만, observe 는 관문 결과만 코멘트로, on 은 관문을 모두 지나면 머지해요.
 # 기본 브랜치로 가는 PR 은 머지하지 않아요 — CLAUDE_BASE_BRANCH 와 함께 써요. 비우면 observe 예요.
-# CLAUDE_AUTO_MERGE: "observe"
+CLAUDE_AUTO_MERGE: "on"
 
 # CI 가 실패하면 일꾼을 다시 띄우는 횟수. 비우면 2 예요.
 # CLAUDE_CI_FIX_MAX: "2"
