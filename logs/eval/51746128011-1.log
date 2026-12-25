@@ -1,0 +1,25 @@
+# claude-log role=eval run=51746128011 attempt=1 target=- status=success started=2026-12-25T07:17:57Z finished=2026-12-25T07:19:49Z
+공유 스킬을 이었어요(soo-ai-agent/agent-skills@7ff8f34f4e11a2ba24e01fe6a43411941f80f205): agentic-coding code-reviewer commit-convention commit-splitting markdown-style frontend-fundamentals review-react ts-api layer-app-html layer-app-main-web layer-app-pages layer-app-router-web layer-features-api layer-features-components-button layer-features-components-dialog layer-features-components layer-features-hooks-use-context layer-features-hooks-use-effect layer-features-hooks-use-memo layer-features-hooks-use-mutation layer-features-hooks-use-query layer-features-hooks-use-reducer layer-features-hooks-use-ref layer-features-hooks-use-state layer-features-hooks layer-shared-layouts layer-shared-lib
+공유 스킬을 이었어요(soo-ai-agent/agent-skills@7ff8f34f4e11a2ba24e01fe6a43411941f80f205): agentic-coding code-reviewer commit-convention commit-splitting markdown-style frontend-fundamentals review-react ts-api layer-app-html layer-app-main-web layer-app-pages layer-app-router-web layer-features-api layer-features-components-button layer-features-components-dialog layer-features-components layer-features-hooks-use-context layer-features-hooks-use-effect layer-features-hooks-use-memo layer-features-hooks-use-mutation layer-features-hooks-use-query layer-features-hooks-use-reducer layer-features-hooks-use-ref layer-features-hooks-use-state layer-features-hooks layer-shared-layouts layer-shared-lib
+Wrote /tmp/skill-eval/code-reviewer/result.json
+Report: /tmp/skill-eval/code-reviewer/report.html
+## 🧪 Eval — code-reviewer
+
+✅ 통과
+
+| 기준 | 이전 | 지금 | 변화 |
+|---|---:|---:|---:|
+| 결함 탐지 | 67% | 67% | ±0 |
+| 오탐 없음 | 100% | 100% | ±0 |
+| 근거 정확성 | 60% | 60% | ±0 |
+| **전체** | 80% | **80%** | ±0 |
+
+| 사례 | 이전 | 지금 | 실패한 채점 |
+|---|---:|---:|---|
+| detect-bug | 100% | 100% | 없음 |
+| detect-comment | 0% | 0% | detect-comment, evidence-grounded, evidence-location |
+| detect-name | 100% | 100% | 없음 |
+| fp-clean | 100% | 100% | 없음 |
+| fp-preexisting | 100% | 100% | 없음 |
+
+모델 sonnet · 채점 haiku · 사례당 3회 · $1.64
