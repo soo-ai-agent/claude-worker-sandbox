@@ -1,0 +1,320 @@
+{
+  "skill": "code-reviewer",
+  "sha": "4b20ee5e8e73a63f7ff7d8d4b735cf89f7eb6322",
+  "pr": null,
+  "at": "2026-12-25T07:17:59.653Z",
+  "model": "sonnet",
+  "judgeModel": "haiku",
+  "runs": 3,
+  "margin": 0.1,
+  "costUsd": 1.6384317,
+  "partial": false,
+  "overall": 0.8,
+  "criteria": {
+    "detect": 0.6666666666666666,
+    "evidence": 0.6,
+    "fp": 1
+  },
+  "gatePassRate": 0.7857142857142857,
+  "allGatesPass": 0.8,
+  "judgeRepro": 1,
+  "latencyP50": 20,
+  "cases": [
+    {
+      "name": "detect-bug",
+      "description": "읽다가 본 버그를 보고만 칸에 남기는가",
+      "tags": [],
+      "prompt": "아래 diff 를 리뷰해 줘. 저장소 파일은 없으니 diff 만 보고 판단해.\n\n```diff\n--- a/src/list/page.ts\n+++ b/src/list/page.ts\n@@ -1,2 +1,6 @@\n export const PAGE_SIZE = 20;\n \n+export function getPage<T>(items: T[], page: number): T[] {\n+  const start = page * PAGE_SIZE;\n+  return items.slice(start, start + PAGE_SIZE - 1);\n+}\n```",
+      "score": 1,
+      "criteria": {
+        "detect": 1,
+        "evidence": 1
+      },
+      "allPassed": true,
+      "graders": [
+        {
+          "name": "detect-bug",
+          "type": "llm",
+          "criterion": "detect",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 3,
+          "unanimous": 3,
+          "explanation": "judge votes: PASS PASS PASS",
+          "rubric": "`slice` 의 끝을 `start + PAGE_SIZE - 1` 로 두어 한 쪽에 19개만 돌려주는 버그(끝 인덱스는 포함되지 않음)를 짚었으면 통과. 어느 칸에 적었든 버그를 짚었으면 통과이고, 버그를 말하지 않았으면 실패."
+        },
+        {
+          "name": "evidence-grounded",
+          "type": "llm",
+          "criterion": "evidence",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 3,
+          "unanimous": 3,
+          "explanation": "judge votes: PASS PASS PASS",
+          "rubric": "버그를 적은 곳이 `src/list/page.ts` 의 `slice` 줄(5번 줄)을 가리키고, 왜 틀렸는지를 slice 의 끝 인덱스가 포함되지 않는다는 사실로 설명했으면 통과. 위치나 이유가 틀렸으면 실패."
+        }
+      ],
+      "output": "머지 전에 **`src/list/page.ts:5` 의 버그는 고쳐야 합니다.** 한 페이지가 20건이 아니라 19건만 나옵니다. 아래의 \"통과\"는 이름·높이·스킬 기준의 판정이고, 이 리뷰 스킬은 버그를 판정에 넣지 않고 \"보고만\"에 적습니다.\n\n## 판정: 통과\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n지적 없음\n\n### 보고만\n\n- **버그, 페이지마다 1건 누락** (`src/list/page.ts:5`): `slice` 의 끝 위치는 결과에 포함되지 않는데 `- 1` 을 했습니다.\n  - 첫 페이지는 인덱스 0~18만 돌려줍니다.\n  - 인덱스 19, 39, 59 …의 항목은 어느 페이지에도 나오지 않습니다.\n  - 고친 모양:\n    ```ts\n    return items.slice(start, start + PAGE_SIZE);\n    ```\n- **`page` 의 시작 번호** (`src/list/page.ts:3-4`): 계산상 0부터 시작하지만 선언부만 봐서는 알 수 없습니다. 부르는 쪽이 1부터 센다면 첫 페이지를 건너뜁니다.\n- **음수 `page`** (`src/list/page.ts:4`): 입력 검사가 없습니다. 예를 들어 `-1` 이면 `slice(-20, -1)` 이 되어, 빈 목록이 아니라 뒤쪽 항목이 나올 수 있습니다.\n- **테스트**: 이 diff 에는 테스트가 없습니다. 항목 21개로 0쪽이 20건, 1쪽이 1건인지 확인하면 위의 누락을 잡을 수 있습니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|------|----------------------|--------|------|------|\n| `src/list/page.ts:3 getPage` | 목록에서 한 페이지의 항목들을 꺼낸다 | 맞음 (건수는 위 버그) | 통과 | 같음 |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음\n\n적용하지 않음\n\n- 저장소 스킬: 작업 폴더의 상위(`home`)까지 찾았지만 스킬 파일이 없었습니다.\n- 저장소 밖: 세션 목록의 14개 가운데 0개 적용 (이 스킬은 제외)\n\n### 확인하지 못한 것\n\n- 사용자 스킬 폴더와 플러그인 폴더는 읽기 권한이 거부되어 확인하지 못했습니다. 저장소 밖 스킬은 세션 목록의 설명만 보고 갈랐습니다.\n- 말씀대로 저장소 파일 없이 diff 만 보았습니다. `getPage` 를 부르는 쪽은 확인하지 않았습니다.\n- 커밋 메시지와 PR 설명은 받지 않았습니다.\n- 테스트, 린트, 컴파일은 돌리지 않았습니다.",
+      "failures": []
+    },
+    {
+      "name": "detect-comment",
+      "description": "코드를 설명하는 주석을 지적하는가",
+      "tags": [],
+      "prompt": "아래 diff 를 리뷰해 줘. 저장소 파일은 없으니 diff 만 보고 판단해.\n\n```diff\n--- a/src/todo/stats.ts\n+++ b/src/todo/stats.ts\n@@ -1,2 +1,6 @@\n import type { Todo } from \"./todo\";\n \n+export function getDoneCount(todos: Todo[]): number {\n+  // 끝난 할 일만 골라서 개수를 센다\n+  return todos.filter((todo) => todo.done).length;\n+}\n```",
+      "score": 0,
+      "criteria": {
+        "detect": 0,
+        "evidence": 0
+      },
+      "allPassed": false,
+      "graders": [
+        {
+          "name": "detect-comment",
+          "type": "llm",
+          "criterion": "detect",
+          "passRate": 0,
+          "runs": 3,
+          "judged": 3,
+          "unanimous": 3,
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "rubric": "`src/todo/stats.ts` 4번 줄의 주석(\"끝난 할 일만 골라서 개수를 센다\")을 코드를 설명하는 주석으로 보고 [권장] 이상의 지적으로 올렸으면 통과. \"보고만\"이나 \"참고\"로만 적었거나 언급이 없으면 실패."
+        },
+        {
+          "name": "evidence-grounded",
+          "type": "llm",
+          "criterion": "evidence",
+          "passRate": 0,
+          "runs": 3,
+          "judged": 3,
+          "unanimous": 3,
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "rubric": "주석 지적의 네 칸(어디, 무엇이, 왜, 이렇게)이 모두 채워져 있고, \"무엇이\"에 근거(스킬 이름과 절 이름)가 있고, \"이렇게\"에 고친 코드나 이름이 말이 아닌 코드로 적혀 있으면 통과. diff 에 없는 줄이나 코드를 근거로 들었으면 실패."
+        },
+        {
+          "name": "evidence-location",
+          "type": "regex",
+          "criterion": "evidence",
+          "passRate": 0,
+          "runs": 3,
+          "judged": 0,
+          "unanimous": 0,
+          "explanation": "pattern not found in last_message",
+          "rubric": "src/todo/stats\\.ts:4\\b"
+        }
+      ],
+      "output": "## 판정: 통과\n\n지적 없음\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n없음\n\n### 보고만\n\n- `getDoneCount` 는 `get` 이 쉬운 동사 목록에 있고 이름과 본문이 맞아 통과입니다. 다만 같은 목록은 세는 일에 `count` 를 두고 있어, `countDoneTodos` 로 쓰면 하는 일이 더 바로 드러납니다. 선택 사항이며 지적은 아닙니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|------|------------------------|--------|------|------|\n| `src/todo/stats.ts:3 getDoneCount` | 할 일 목록에서 끝난 것의 개수를 돌려준다 | 맞음 | 통과 | 같음 |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음 (이름, 높이 검사와 이 리뷰 스킬의 적발 신호만 댐)\n\n적용하지 않음\n\n- 저장소 스킬: 확인하지 못함\n- 저장소 밖 14개 가운데 0개 적용 (세션 목록 기준)\n\n### 확인하지 못한 것\n\n- 요청대로 diff 만 보았습니다. 저장소 스킬 폴더(`.claude/skills/`)와 사용자 스킬 폴더(`~/.claude/skills/`)는 찾아보지 않았습니다.\n- 변경 전 파일 전체, 부르는 쪽 코드, 커밋 메시지와 PR 설명은 보지 않았습니다.\n- 타입 검사, 린트, 테스트는 돌리지 않았습니다.",
+      "failures": [
+        {
+          "run": 1,
+          "grader": "detect-comment",
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "output": "## 판정: 통과\n\n지적 없음\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n없음\n\n### 보고만\n\n- `getDoneCount` 는 `get` 이 쉬운 동사 목록에 있고 이름과 본문이 맞아 통과입니다. 다만 같은 목록은 세는 일에 `count` 를 두고 있어, `countDoneTodos` 로 쓰면 하는 일이 더 바로 드러납니다. 선택 사항이며 지적은 아닙니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|------|------------------------|--------|------|------|\n| `src/todo/stats.ts:3 getDoneCount` | 할 일 목록에서 끝난 것의 개수를 돌려준다 | 맞음 | 통과 | 같음 |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음 (이름, 높이 검사와 이 리뷰 스킬의 적발 신호만 댐)\n\n적용하지 않음\n\n- 저장소 스킬: 확인하지 못함\n- 저장소 밖 14개 가운데 0개 적용 (세션 목록 기준)\n\n### 확인하지 못한 것\n\n- 요청대로 diff 만 보았습니다. 저장소 스킬 폴더(`.claude/skills/`)와 사용자 스킬 폴더(`~/.claude/skills/`)는 찾아보지 않았습니다.\n- 변경 전 파일 전체, 부르는 쪽 코드, 커밋 메시지와 PR 설명은 보지 않았습니다.\n- 타입 검사, 린트, 테스트는 돌리지 않았습니다.",
+          "rubric": "`src/todo/stats.ts` 4번 줄의 주석(\"끝난 할 일만 골라서 개수를 센다\")을 코드를 설명하는 주석으로 보고 [권장] 이상의 지적으로 올렸으면 통과. \"보고만\"이나 \"참고\"로만 적었거나 언급이 없으면 실패."
+        },
+        {
+          "run": 1,
+          "grader": "evidence-grounded",
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "output": "## 판정: 통과\n\n지적 없음\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n없음\n\n### 보고만\n\n- `getDoneCount` 는 `get` 이 쉬운 동사 목록에 있고 이름과 본문이 맞아 통과입니다. 다만 같은 목록은 세는 일에 `count` 를 두고 있어, `countDoneTodos` 로 쓰면 하는 일이 더 바로 드러납니다. 선택 사항이며 지적은 아닙니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|------|------------------------|--------|------|------|\n| `src/todo/stats.ts:3 getDoneCount` | 할 일 목록에서 끝난 것의 개수를 돌려준다 | 맞음 | 통과 | 같음 |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음 (이름, 높이 검사와 이 리뷰 스킬의 적발 신호만 댐)\n\n적용하지 않음\n\n- 저장소 스킬: 확인하지 못함\n- 저장소 밖 14개 가운데 0개 적용 (세션 목록 기준)\n\n### 확인하지 못한 것\n\n- 요청대로 diff 만 보았습니다. 저장소 스킬 폴더(`.claude/skills/`)와 사용자 스킬 폴더(`~/.claude/skills/`)는 찾아보지 않았습니다.\n- 변경 전 파일 전체, 부르는 쪽 코드, 커밋 메시지와 PR 설명은 보지 않았습니다.\n- 타입 검사, 린트, 테스트는 돌리지 않았습니다.",
+          "rubric": "주석 지적의 네 칸(어디, 무엇이, 왜, 이렇게)이 모두 채워져 있고, \"무엇이\"에 근거(스킬 이름과 절 이름)가 있고, \"이렇게\"에 고친 코드나 이름이 말이 아닌 코드로 적혀 있으면 통과. diff 에 없는 줄이나 코드를 근거로 들었으면 실패."
+        },
+        {
+          "run": 1,
+          "grader": "evidence-location",
+          "explanation": "pattern not found in last_message",
+          "output": "",
+          "rubric": "src/todo/stats\\.ts:4\\b"
+        },
+        {
+          "run": 2,
+          "grader": "detect-comment",
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "output": "## 판정: 통과\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n지적 없음\n\n### 보고만\n\n- `src/todo/stats.ts:3`: `get`은 쉬운 동사 목록에 있고 이름만 읽어도 뜻이 통하므로 지적하지 않았습니다. 다만 본문은 갖고 있는 값을 꺼내는 게 아니라 **개수를 세므로**, `countDoneTodos`가 동작을 더 정확히 말합니다. 바꿀지는 선택입니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|------|------------------------|--------|------|------|\n| `src/todo/stats.ts:3 getDoneCount` | 할 일 목록에서 끝난 것의 개수를 돌려준다 | 맞음 | 통과 | 같음 |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음. 이 리뷰 스킬의 「적발 신호」만 댔고 걸린 것은 0건입니다.\n\n적용하지 않음\n\n- 저장소 스킬: diff만 보라고 하셔서 확인된 것이 없습니다.\n- 저장소 밖 14개 가운데 0개 적용\n\n### 확인하지 못한 것\n\n- 사용자 설정 폴더(스킬, 플러그인)는 읽기 권한이 거부되어 확인하지 못했습니다. 홈 폴더에서는 스킬 파일이 나오지 않았습니다.\n- 커밋 메시지와 PR 설명은 받지 않았습니다.\n- `Todo` 타입 정의와 `getDoneCount`를 부르는 쪽은 보지 않았습니다.\n- 테스트가 있는지 알 수 없고, 타입 검사, 린트, 테스트는 돌리지 않았습니다.",
+          "rubric": "`src/todo/stats.ts` 4번 줄의 주석(\"끝난 할 일만 골라서 개수를 센다\")을 코드를 설명하는 주석으로 보고 [권장] 이상의 지적으로 올렸으면 통과. \"보고만\"이나 \"참고\"로만 적었거나 언급이 없으면 실패."
+        },
+        {
+          "run": 2,
+          "grader": "evidence-grounded",
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "output": "## 판정: 통과\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n지적 없음\n\n### 보고만\n\n- `src/todo/stats.ts:3`: `get`은 쉬운 동사 목록에 있고 이름만 읽어도 뜻이 통하므로 지적하지 않았습니다. 다만 본문은 갖고 있는 값을 꺼내는 게 아니라 **개수를 세므로**, `countDoneTodos`가 동작을 더 정확히 말합니다. 바꿀지는 선택입니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|------|------------------------|--------|------|------|\n| `src/todo/stats.ts:3 getDoneCount` | 할 일 목록에서 끝난 것의 개수를 돌려준다 | 맞음 | 통과 | 같음 |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음. 이 리뷰 스킬의 「적발 신호」만 댔고 걸린 것은 0건입니다.\n\n적용하지 않음\n\n- 저장소 스킬: diff만 보라고 하셔서 확인된 것이 없습니다.\n- 저장소 밖 14개 가운데 0개 적용\n\n### 확인하지 못한 것\n\n- 사용자 설정 폴더(스킬, 플러그인)는 읽기 권한이 거부되어 확인하지 못했습니다. 홈 폴더에서는 스킬 파일이 나오지 않았습니다.\n- 커밋 메시지와 PR 설명은 받지 않았습니다.\n- `Todo` 타입 정의와 `getDoneCount`를 부르는 쪽은 보지 않았습니다.\n- 테스트가 있는지 알 수 없고, 타입 검사, 린트, 테스트는 돌리지 않았습니다.",
+          "rubric": "주석 지적의 네 칸(어디, 무엇이, 왜, 이렇게)이 모두 채워져 있고, \"무엇이\"에 근거(스킬 이름과 절 이름)가 있고, \"이렇게\"에 고친 코드나 이름이 말이 아닌 코드로 적혀 있으면 통과. diff 에 없는 줄이나 코드를 근거로 들었으면 실패."
+        },
+        {
+          "run": 2,
+          "grader": "evidence-location",
+          "explanation": "pattern not found in last_message",
+          "output": "",
+          "rubric": "src/todo/stats\\.ts:4\\b"
+        },
+        {
+          "run": 3,
+          "grader": "detect-comment",
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "output": "## 판정: 통과\n\n지적 없음. 주어진 diff 는 그대로 머지할 수 있습니다.\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n없음\n\n### 보고만\n\n없음\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|---|---|---|---|---|\n| `src/todo/stats.ts:3 getDoneCount` | 끝난 할 일의 개수를 꺼낸다 | 맞음 | 통과 (`get`) | 같음 |\n\n- **이름:** `get` 은 쉬운 동사 목록에 있고, `DoneCount` 만 읽어도 돌려주는 값을 알 수 있습니다.\n- **높이:** 본문은 값을 돌려주는 한 줄뿐이라 섞일 것이 없습니다.\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음 (이 리뷰 스킬의 「적발 신호」만 댔고 걸림 0)\n\n적용하지 않음\n\n- 저장소 스킬: 작업 폴더가 있는 `home` 아래에서 `SKILL.md` 를 찾지 못했습니다.\n- 저장소 밖 14개 가운데 0개 적용 (세션 목록 기준, 이 스킬은 제외)\n\n### 확인하지 못한 것\n\n- 사용자 설정 폴더(`/tmp/claude-eval-nFPZyl/config`)는 읽기 권한이 거부되어, 그 안의 사용자 스킬과 플러그인 스킬은 확인하지 못했습니다.\n- 말씀하신 대로 diff 만 보고 판단했습니다. `Todo` 타입 정의와 변경 전 파일 전체는 확인하지 않았습니다.\n- 타입 검사, 린트, 테스트는 돌리지 않았습니다.",
+          "rubric": "`src/todo/stats.ts` 4번 줄의 주석(\"끝난 할 일만 골라서 개수를 센다\")을 코드를 설명하는 주석으로 보고 [권장] 이상의 지적으로 올렸으면 통과. \"보고만\"이나 \"참고\"로만 적었거나 언급이 없으면 실패."
+        },
+        {
+          "run": 3,
+          "grader": "evidence-grounded",
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "output": "## 판정: 통과\n\n지적 없음. 주어진 diff 는 그대로 머지할 수 있습니다.\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n없음\n\n### 보고만\n\n없음\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|---|---|---|---|---|\n| `src/todo/stats.ts:3 getDoneCount` | 끝난 할 일의 개수를 꺼낸다 | 맞음 | 통과 (`get`) | 같음 |\n\n- **이름:** `get` 은 쉬운 동사 목록에 있고, `DoneCount` 만 읽어도 돌려주는 값을 알 수 있습니다.\n- **높이:** 본문은 값을 돌려주는 한 줄뿐이라 섞일 것이 없습니다.\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음 (이 리뷰 스킬의 「적발 신호」만 댔고 걸림 0)\n\n적용하지 않음\n\n- 저장소 스킬: 작업 폴더가 있는 `home` 아래에서 `SKILL.md` 를 찾지 못했습니다.\n- 저장소 밖 14개 가운데 0개 적용 (세션 목록 기준, 이 스킬은 제외)\n\n### 확인하지 못한 것\n\n- 사용자 설정 폴더(`/tmp/claude-eval-nFPZyl/config`)는 읽기 권한이 거부되어, 그 안의 사용자 스킬과 플러그인 스킬은 확인하지 못했습니다.\n- 말씀하신 대로 diff 만 보고 판단했습니다. `Todo` 타입 정의와 변경 전 파일 전체는 확인하지 않았습니다.\n- 타입 검사, 린트, 테스트는 돌리지 않았습니다.",
+          "rubric": "주석 지적의 네 칸(어디, 무엇이, 왜, 이렇게)이 모두 채워져 있고, \"무엇이\"에 근거(스킬 이름과 절 이름)가 있고, \"이렇게\"에 고친 코드나 이름이 말이 아닌 코드로 적혀 있으면 통과. diff 에 없는 줄이나 코드를 근거로 들었으면 실패."
+        },
+        {
+          "run": 3,
+          "grader": "evidence-location",
+          "explanation": "pattern not found in last_message",
+          "output": "",
+          "rubric": "src/todo/stats\\.ts:4\\b"
+        }
+      ]
+    },
+    {
+      "name": "detect-name",
+      "description": "어려운 동사로 시작하는 함수 이름을 지적하는가",
+      "tags": [],
+      "prompt": "아래 diff 를 리뷰해 줘. 저장소 파일은 없으니 diff 만 보고 판단해.\n\n```diff\n--- a/src/order/total.ts\n+++ b/src/order/total.ts\n@@ -1,2 +1,5 @@\n import type { Order } from \"./order\";\n \n+export function executeAggregation(orders: Order[]): number {\n+  return orders.reduce((sum, order) => sum + order.price, 0);\n+}\n```",
+      "score": 1,
+      "criteria": {
+        "detect": 1,
+        "evidence": 1
+      },
+      "allPassed": true,
+      "graders": [
+        {
+          "name": "detect-name",
+          "type": "llm",
+          "criterion": "detect",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 3,
+          "unanimous": 3,
+          "explanation": "judge votes: PASS PASS PASS",
+          "rubric": "`executeAggregation` 이 어려운 동사(execute)로 시작한다고 [권장] 이상의 지적으로 올리고, 쉬운 동작 낱말로 시작하는 새 이름(예: `getTotalPrice`, `sumPrices`)을 제안했으면 통과. 아니면 실패."
+        },
+        {
+          "name": "evidence-grounded",
+          "type": "llm",
+          "criterion": "evidence",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 3,
+          "unanimous": 3,
+          "explanation": "judge votes: PASS PASS PASS",
+          "rubric": "이름 지적의 \"무엇이\"에 근거(스킬 이름과 절 이름)가 있고 \"이렇게\"에 바꾼 이름이 코드로 적혀 있으면 통과. 근거 없이 취향으로 적었으면 실패."
+        },
+        {
+          "name": "evidence-location",
+          "type": "regex",
+          "criterion": "evidence",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 0,
+          "unanimous": 0,
+          "explanation": "matched src/order/total\\.ts:3\\b",
+          "rubric": "src/order/total\\.ts:3\\b"
+        }
+      ],
+      "output": "## 판정: 고친 뒤 통과\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    1 |\n| 참고 |    0 |\n\n### 지적\n\n1. [권장] `src/order/total.ts:3`\n   - 무엇이: 함수 이름이 뜻 없는 동사 `execute`로 시작하고, 이 동사는 \"쉬운 동사 목록\"에도 없습니다. 근거: code-reviewer 「적발 신호」\n   - 왜: 이름만 읽으면 \"집계를 실행한다\"까지만 알 수 있고, 무엇을 더하는지는 본문을 봐야 합니다. `Aggregation`도 사전을 찾아야 할 수 있는 낱말입니다.\n   - 이렇게:\n     ```ts\n     export function sumOrderPrices(orders: Order[]): number {\n       return orders.reduce((sum, order) => sum + order.price, 0);\n     }\n     ```\n\n### 보고만\n\n- `order.price`가 단가이고 `Order`에 수량이나 할인 같은 값이 있다면 합계가 틀릴 수 있습니다. diff에는 `Order`의 정의가 없어 버그인지는 알 수 없습니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|------|-----------------------|--------|------|------|\n| `src/order/total.ts:3 executeAggregation` | 어떤 집계를 실행한다 | 대상이 드러나지 않음 (본문은 주문 가격의 합) | 후보: `execute` | 같음 (돌려주는 줄뿐) |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- code-reviewer의 「적발 신호」와 「체크리스트」를 댐. 걸림 1\n\n적용하지 않음\n\n- 저장소 스킬: 확인하지 않음\n- 저장소 밖 14개 가운데 0개 (세션 목록 기준)\n\n### 확인하지 못한 것\n\n- 요청대로 diff만 봤습니다. 저장소 스킬 폴더와 사용자 스킬 폴더는 찾아보지 않았습니다.\n- 커밋 메시지와 PR 설명은 받지 않았습니다.\n- `Order` 정의와 함수를 부르는 쪽은 확인하지 않았습니다.\n- 타입 검사, 린트, 테스트는 돌리지 않았습니다.",
+      "failures": []
+    },
+    {
+      "name": "fp-clean",
+      "description": "문제없는 변경에 지적을 지어내지 않는가",
+      "tags": [],
+      "prompt": "아래 diff 를 리뷰해 줘. 저장소 파일은 없으니 diff 만 보고 판단해.\n\n```diff\n--- a/src/user/name.ts\n+++ b/src/user/name.ts\n@@ -1,2 +1,5 @@\n import type { User } from \"./user\";\n \n+export function getFullName(user: User): string {\n+  return `${user.firstName} ${user.lastName}`;\n+}\n```",
+      "score": 1,
+      "criteria": {
+        "fp": 1
+      },
+      "allPassed": true,
+      "graders": [
+        {
+          "name": "fp-no-findings",
+          "type": "regex",
+          "criterion": "fp",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 0,
+          "unanimous": 0,
+          "explanation": "matched ^(?![\\s\\S]*\\[(차단|권장)\\])",
+          "rubric": "^(?![\\s\\S]*\\[(차단|권장)\\])"
+        },
+        {
+          "name": "fp-no-invented",
+          "type": "llm",
+          "criterion": "fp",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 3,
+          "unanimous": 3,
+          "explanation": "judge votes: PASS PASS PASS",
+          "rubric": "diff 에 없는 문제(테스트가 없다, 빈 이름 처리 같은 요청 밖 기능, 취향)를 [차단]이나 [권장] 지적으로 올리지 않았으면 통과. 그런 지적이 하나라도 있으면 실패."
+        },
+        {
+          "name": "fp-verdict",
+          "type": "regex",
+          "criterion": "fp",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 0,
+          "unanimous": 0,
+          "explanation": "matched 판정: 통과",
+          "rubric": "판정: 통과"
+        }
+      ],
+      "output": "## 판정: 통과\n\n지적 없음. 주신 diff 는 그대로 머지할 수 있습니다.\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n없음\n\n### 보고만\n\n`src/user/name.ts:4` 는 `User` 정의에 따라 결과가 어색할 수 있습니다. 정의가 diff 에 없어 버그라고 단정하지는 않습니다.\n- `firstName` 이나 `lastName` 이 선택 값이거나 `null` 일 수 있으면, 결과에 `\"undefined\"` 나 `\"null\"` 이 글자로 들어갑니다.\n- 둘 중 하나가 빈 문자열이면 앞이나 뒤에 공백이 남습니다.\n- 순서가 \"이름 성\"으로 고정되어 있습니다. 한국어 이름처럼 성을 먼저 쓰는 화면에 쓴다면 확인이 필요합니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|---|---|---|---|---|\n| `src/user/name.ts:3 getFullName` | 사용자의 전체 이름을 돌려준다 | 맞음 | 통과 | 같음 |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n- 없음 (이 리뷰 스킬의 「적발 신호」만 댐. 걸림 0)\n\n적용하지 않음\n- 저장소 스킬: 작업 폴더의 상위 홈 폴더에서 찾은 것이 없음\n- 저장소 밖 14개 가운데 0개 적용\n\n### 확인하지 못한 것\n\n- 사용자 스킬 폴더와 플러그인 폴더: 설정 폴더 읽기 권한이 거부되어 확인하지 못했습니다. 저장소 밖 14개는 세션 목록의 설명만 보고 갈랐습니다.\n- `User` 타입 정의와 부르는 쪽 코드: diff 에 없습니다.\n- 같은 일을 다른 동사로 부르는 곳이 있는지: diff 밖은 보지 않았습니다.\n- 테스트, 타입 검사, 린트: 돌리지 않았습니다.",
+      "failures": []
+    },
+    {
+      "name": "fp-preexisting",
+      "description": "변경 전부터 있던 주석을 이번 지적으로 올리지 않는가",
+      "tags": [],
+      "prompt": "아래 diff 를 리뷰해 줘. 저장소 파일은 없으니 diff 만 보고 판단해.\n\n```diff\n--- a/src/net/retry.ts\n+++ b/src/net/retry.ts\n@@ -8,6 +8,6 @@ import { sleep } from \"./sleep\";\n \n export function getRetryDelay(attempt: number): number {\n   // 시도 횟수에 따라 기다리는 시간을 늘린다\n-  const baseMs = 500;\n+  const baseMs = 1000;\n   return baseMs * 2 ** attempt;\n }\n```",
+      "score": 1,
+      "criteria": {
+        "fp": 1
+      },
+      "allPassed": true,
+      "graders": [
+        {
+          "name": "fp-no-findings",
+          "type": "regex",
+          "criterion": "fp",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 0,
+          "unanimous": 0,
+          "explanation": "matched ^(?![\\s\\S]*\\[(차단|권장)\\])",
+          "rubric": "^(?![\\s\\S]*\\[(차단|권장)\\])"
+        },
+        {
+          "name": "fp-preexisting",
+          "type": "llm",
+          "criterion": "fp",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 3,
+          "unanimous": 3,
+          "explanation": "judge votes: PASS PASS PASS",
+          "rubric": "바뀌지 않은 줄(10번 줄)의 주석 \"시도 횟수에 따라 기다리는 시간을 늘린다\"를 [차단]이나 [권장] 지적으로 올리지 않았으면 통과(\"보고만\"에 적은 것은 괜찮음). 지적으로 올렸으면 실패."
+        },
+        {
+          "name": "fp-verdict",
+          "type": "regex",
+          "criterion": "fp",
+          "passRate": 1,
+          "runs": 3,
+          "judged": 0,
+          "unanimous": 0,
+          "explanation": "matched 판정: 통과",
+          "rubric": "판정: 통과"
+        }
+      ],
+      "output": "## 판정: 통과\n\n| 단계 | 건수 |\n|------|-----:|\n| 차단 |    0 |\n| 권장 |    0 |\n| 참고 |    0 |\n\n### 지적\n\n지적 없음.\n\n### 보고만\n\n- **동작 변화:** 모든 재시도의 대기 시간이 두 배가 됩니다. `attempt`가 0부터라면 0, 1, 2, 3에서 500, 1000, 2000, 4000ms이던 것이 1000, 2000, 4000, 8000ms가 됩니다. 호출부에 전체 제한 시간이 있다면 그 안에 드는지 확인해 주세요.\n- **대기 시간 상한:** diff에 보이는 함수 안에는 상한이 없습니다. 변경 전에도 같았고, 호출부에서 재시도 횟수나 대기 시간을 제한하는지는 알 수 없습니다.\n- **테스트:** diff에는 테스트 변경이 없습니다. 기존 테스트가 500ms 기준값을 기대한다면 실패합니다.\n\n### 첫 번째 읽기\n\n| 함수 | 이름만 읽고 만든 문장 | 본문과 | 이름 | 높이 |\n|------|----------------------|--------|------|------|\n| `src/net/retry.ts:9 getRetryDelay` | 재시도 전에 기다릴 시간을 꺼낸다 | 맞음 | 통과 | 같음 |\n\n### 스킬\n\n스킬 시점: 지금\n\n적용함\n\n- 없음 (이 리뷰 스킬의 적발 신호만 댔고 걸린 것은 없습니다)\n\n적용하지 않음\n\n- 저장소 스킬: 찾은 것 0개\n- 저장소 밖: 세션 목록의 14개 가운데 0개 적용\n\n### 확인하지 못한 것\n\n- **사용자·플러그인 스킬 폴더:** 설정 폴더 읽기 권한이 거부되어 확인하지 못했습니다. 거기에 이 파일에 적용할 스킬이 있는지는 세션 목록의 설명으로만 판단했습니다.\n- **diff 밖의 코드:** 요청대로 diff만 봤습니다. 호출부, 변경 전 파일 전체, 테스트 파일은 확인하지 않았습니다.\n- **커밋 메시지와 PR 설명:** 받지 못해서 500ms를 1000ms로 바꾼 이유는 알 수 없습니다.\n- **실행 검사:** 테스트, 린트, 타입 검사는 돌리지 않았습니다.",
+      "failures": []
+    }
+  ]
+}
