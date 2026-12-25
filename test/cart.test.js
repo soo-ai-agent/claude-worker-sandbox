@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, getTotalQuantity, getShippingFee, getTotalWithShipping, getTax, getTotalWithTax, applyCoupon, getCartMessage, getKindCount } from "../src/cart.js";
+import { getTotal, applyDiscount, formatPrice, getItemCount, isEmptyCart, getTotalQuantity, getShippingFee, getTotalWithShipping, getTax, getTotalWithTax, applyCoupon, getCartMessage, getKindCount, getMostExpensiveItemName } from "../src/cart.js";
 
 test("항목마다 가격과 수량을 곱해 더한다", () => {
   assert.equal(getTotal([{ price: 1000, quantity: 2 }, { price: 500, quantity: 1 }]), 2500);
@@ -119,4 +119,26 @@ test("수량이 2 와 1 인 항목이 담겨 있으면 상품 3개가 담겨 있
 
 test("수량이 2 와 3 인 항목이 담겨 있으면 상품 종류 수는 수량 합이 아닌 2 다", () => {
   assert.equal(getKindCount([{ quantity: 2 }, { quantity: 3 }]), 2);
+});
+
+test("1000원 사과와 3000원 배 중 가장 비싼 항목의 이름은 배다", () => {
+  const items = [{ name: "사과", price: 1000, quantity: 1 }, { name: "배", price: 3000, quantity: 2 }];
+
+  assert.equal(getMostExpensiveItemName(items), "배");
+});
+
+test("가장 비싼 가격이 같은 항목이 둘이면 먼저 나온 항목의 이름을 돌려준다", () => {
+  const items = [{ name: "감", price: 3000, quantity: 1 }, { name: "배", price: 3000, quantity: 1 }];
+
+  assert.equal(getMostExpensiveItemName(items), "감");
+});
+
+test("가장 비싼 항목은 수량을 곱한 금액이 아니라 가격으로 고른다", () => {
+  const items = [{ name: "사과", price: 1000, quantity: 10 }, { name: "배", price: 3000, quantity: 1 }];
+
+  assert.equal(getMostExpensiveItemName(items), "배");
+});
+
+test("빈 장바구니의 가장 비싼 항목 이름은 null 이다", () => {
+  assert.equal(getMostExpensiveItemName([]), null);
 });
