@@ -62,6 +62,14 @@ export function getCheapestItemName(items) {
   return items.reduce((cheapest, item) => (item.price < cheapest.price ? item : cheapest)).name;
 }
 
+/** quantity 가 가장 큰 항목의 이름을 돌려줍니다. 수량이 같으면 먼저 나온 항목이고, 빈 배열이면 null 이에요. */
+export function getMostQuantityItemName(items) {
+  if (items.length === 0) {
+    return null;
+  }
+  return items.reduce((mostQuantity, item) => (item.quantity > mostQuantity.quantity ? item : mostQuantity)).name;
+}
+
 /** 장바구니 상태를 알려 주는 한 줄 안내 문구를 돌려줍니다. 개수는 quantity 의 합이에요. */
 export function getCartMessage(items) {
   if (isEmptyCart(items)) {
