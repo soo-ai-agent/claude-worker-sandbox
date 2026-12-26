@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "sha": "b6f6db3f22a54215691e79764895e6d28d507b96",
+  "changed": 3,
+  "tracked": 1,
+  "total": 1,
+  "tests": 0,
+  "hops": [
+    {
+      "hop": 1,
+      "files": 1,
+      "tests": 0,
+      "total": 1
+    }
+  ],
+  "files": [
+    {
+      "path": "ui/src/main.jsx",
+      "hop": 1,
+      "test": false
+    }
+  ],
+  "coverage": "complete",
+  "reasons": [],
+  "unresolved": [],
+  "unresolvedCount": 0
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sha": "1484bd6dd359ea7e81b6a294c8d57b616c922998",
+  "changed": 4,
+  "tracked": 2,
+  "total": 2,
+  "tests": 1,
+  "hops": [
+    {
+      "hop": 1,
+      "files": 2,
+      "tests": 1,
+      "total": 2
+    }
+  ],
+  "files": [
+    {
+      "path": "test/cart.test.js",
+      "hop": 1,
+      "test": true
+    },
+    {
+      "path": "ui/src/main.jsx",
+      "hop": 1,
+      "test": false
+    }
+  ],
+  "coverage": "complete",
+  "reasons": [],
+  "unresolved": [],
+  "unresolvedCount": 0
+}
