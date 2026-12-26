@@ -1,0 +1,7 @@
+# claude-log role=cleanup run=51891299242 attempt=1 target=- status=success started=2026-12-26T03:36:36Z finished=2026-12-26T03:36:38Z did=끝난 일이 없어 정리한 것이 없어요.
+착수한 열린 이슈 1개를 봐요
+issue #31: 열린 PR 이 있어 그대로 둬요
+열린 PR 1개를 봐요
+PR #32: 이슈 #31 가 열려 있어 그대로 둬요
+정리할 것이 없어요 (이슈 1개, PR 1개 확인)
+한 일: 끝난 일이 없어 정리한 것이 없어요.
