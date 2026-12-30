@@ -1,0 +1,17 @@
+{
+  "workspace": "_issue-draft",
+  "branch": "claude-draft/mya9ce2e",
+  "folder": "",
+  "title": "백엔드와 프론트엔드를 분리하고 싶습니다.",
+  "turns": [
+    {
+      "run": 52775054257,
+      "at": "2026-12-30T14:56:37.229Z",
+      "prompt": "백엔드와 프론트엔드를 분리하고 싶습니다.",
+      "state": "running",
+      "reply": "",
+      "activity": "",
+      "commits": []
+    }
+  ]
+}
