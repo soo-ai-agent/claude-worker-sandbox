@@ -19,7 +19,7 @@
       "prompt": "b와 가로 진행해주세요.",
       "state": "running",
       "reply": "",
-      "activity": "",
+      "activity": "→ Bash  cd /home/runner/work/claude-worker-sandbox/claude-worker-sandbox; git …\n⚠ 도구 오류  Exit code 1 .claude/hooks/after-compact.sh .claude/hooks/guard-bash.sh…\n→ Bash  cd /home/runner/work/claude-worker-sandbox/claude-worker-sandbox; cat …\n→ Bash  cd /home/runner/work/claude-worker-sandbox/claude-worker-sandbox; cat …",
       "commits": []
     }
   ]
