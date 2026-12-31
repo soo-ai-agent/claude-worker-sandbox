@@ -15,7 +15,8 @@ tags:
 
 ## 맥락
 
-`CLAUDE.md` 는 외부 의존성을 더하지 않고 Node 내장 모듈만 쓰도록 정해요. 장바구니 웹 UI 는 React 와 Vite 가 필요해서 이 규칙과 부딪혀요.
+`CLAUDE.md` 는 외부 의존성을 더하지 않고 Node 내장 모듈만 쓰도록 정해요.  
+장바구니 웹 UI 는 React 와 Vite 가 필요해서 이 규칙과 부딪혀요.
 
 ## 결정
 
@@ -25,7 +26,9 @@ tags:
 
 ## 결과
 
-- 루트 `npm test` 는 UI 의존성 없이 실행돼요. `ui/node_modules` 는 `ui/.gitignore` 로 제외해요.
+- 루트 `npm test` 는 UI 의존성 없이 실행돼요.  
+  `ui/node_modules` 는 `ui/.gitignore` 로 제외해요.
 - UI 는 `cd ui && npm ci` 로 따로 설치해요.
-- `CLAUDE.md` 에 이 예외를 적는 일은 사람이 해야 해요. 이 작업에서는 고치지 않았어요.
+- `CLAUDE.md` 에 이 예외를 적는 일은 사람이 해야 해요.  
+  이 작업에서는 고치지 않았어요.
 - 연결: [[2026-12-19 장바구니 UI 뼈대]]
