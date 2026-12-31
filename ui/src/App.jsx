@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { formatPrice, getCartMessage, getKindCount, getTotal,getTotalQuantity } from "../../src/cart.js";
+import { formatPrice, getCartMessage, getKindCount, getShippingFee, getTotal,getTotalQuantity, getTotalWithShipping } from "../../src/cart.js";
 
 const SAMPLE_ITEMS = [
   { name: "사과", price: 1000, quantity: 2 },
@@ -13,6 +13,8 @@ export default function App() {
     <main>
       <h1>장바구니</h1>
       <p>합계: {formatPrice(getTotal(items))}</p>
+      <p>배송비: {formatPrice(getShippingFee(items))}</p>
+      <p>배송비 포함 금액: {formatPrice(getTotalWithShipping(items))}</p>
       <hr />
       <p>담긴 상품: {getTotalQuantity(items)}개</p>
       <p><strong>{getCartMessage(items)}</strong></p>
