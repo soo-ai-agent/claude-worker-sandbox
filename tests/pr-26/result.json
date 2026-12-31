@@ -1,0 +1,13 @@
+{
+  "run": 50985181047,
+  "pr": 26,
+  "verdict": "PASSED",
+  "exitCode": 0,
+  "command": "npm install --no-package-lock && npm test && npx playwright install --with-deps chromium && npx playwright test",
+  "at": "2026-12-22T05:55:56.753Z",
+  "captures": [
+    "cart-장바구니-화면에-담긴-상품-개수를-알려-주는-안내-문구가-보인다/test-finished-1.png",
+    "cart-장바구니-화면에-담긴-상품의-전체-수량이-보인다/test-finished-1.png",
+    "cart-장바구니-화면에-제목과-합계가-보인다/test-finished-1.png"
+  ]
+}

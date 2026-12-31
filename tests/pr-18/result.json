@@ -1,0 +1,9 @@
+{
+  "run": 50941689967,
+  "pr": 18,
+  "verdict": "",
+  "exitCode": 0,
+  "command": "npm test",
+  "at": "2026-12-22T01:08:39.359Z",
+  "captures": []
+}

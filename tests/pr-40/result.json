@@ -1,0 +1,18 @@
+{
+  "run": 52913325803,
+  "pr": 40,
+  "verdict": "PASSED",
+  "exitCode": 0,
+  "command": "npm install --no-package-lock && npm test && npx playwright install --with-deps chromium && npx playwright test",
+  "at": "2026-12-31T06:08:20.422Z",
+  "captures": [
+    "cart-장바구니-비우기-버튼을-누르면-합계가-0원이-되고-빈-장바구니-안내-문구가-보인다/test-finished-1.png",
+    "cart-장바구니-화면에-담긴-상품-개수를-알려-주는-안내-문구가-보인다/test-finished-1.png",
+    "cart-장바구니-화면에-담긴-상품의-전체-수량이-보인다/test-finished-1.png",
+    "cart-장바구니-화면에-배송비가-보인다/test-finished-1.png",
+    "cart-장바구니-화면에-배송비를-더한-금액이-보인다/test-finished-1.png",
+    "cart-장바구니-화면에-상품-종류-수가-보인다/test-finished-1.png",
+    "cart-장바구니-화면에-제목과-합계가-보인다/test-finished-1.png",
+    "cart-장바구니를-비우면-배송비와-배송비-포함-금액이-0원이-된다/test-finished-1.png"
+  ]
+}
